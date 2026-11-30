@@ -4,7 +4,7 @@ import AdminInvitation from "@/models/adminInvitation.model";
 import User from "@/models/user.model";
 import bcrypt from "bcryptjs";
 import { hashSetupToken, BCRYPT_ROUNDS } from "@/utils/admin-invitation";
-import { sendAdminOnboardingMail } from "@/helper/sendOnboardingMail";
+import { sendOnboardingMail } from "@/helper/sendOnboardingMail";
 
 
 
@@ -98,11 +98,12 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      await sendAdminOnboardingMail(
-        invitation.email,
-        invitation.fname,
-        `${process.env.NEXT_PUBLIC_APP_URL}/login`
-      );
+      await sendOnboardingMail({
+        recipient: newUser.email,
+        fname: newUser.fname,
+        loginUrl: `${process.env.NEXT_PUBLIC_APP_URL}/login`,
+        role: "admin",
+      });
     } catch (emailError) {
       console.error(
         "ADMIN ONBOARDING EMAIL ERROR:",

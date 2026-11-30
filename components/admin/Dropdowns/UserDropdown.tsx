@@ -10,6 +10,9 @@ import {
   LogOut,
   Settings,
   UserRound,
+  ShieldCheck,
+  ArrowUpRight,
+  LoaderCircle,
 } from "lucide-react";
 
 interface AuthUser {
@@ -70,9 +73,7 @@ export const UserDropdown = () => {
 
       setUser(data.user);
     } catch (err) {
-      if (err instanceof Error && err.name === "AbortError") {
-        return;
-      }
+      if (err instanceof Error && err.name === "AbortError") return;
 
       console.error("Unable to fetch current user:", err);
       setError("Unable to load account details.");
@@ -91,7 +92,6 @@ export const UserDropdown = () => {
     return () => controller.abort();
   }, [fetchCurrentUser]);
 
-  // Close dropdown when clicking outside.
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
       if (
@@ -121,6 +121,7 @@ export const UserDropdown = () => {
     if (loggingOut) return;
 
     setLoggingOut(true);
+    setError("");
 
     try {
       const response = await fetch("/api/auth/logout", {
@@ -153,18 +154,19 @@ export const UserDropdown = () => {
 
   return (
     <div ref={dropdownRef} className="relative">
-      {/* Dropdown trigger */}
+      {/* Account trigger */}
       <button
         type="button"
         onClick={() => setDropdownOpen((previous) => !previous)}
         disabled={loading || !user}
         aria-expanded={dropdownOpen}
         aria-haspopup="menu"
+        aria-controls="admin-account-menu"
         aria-label="Toggle administrator account menu"
-        className="group flex items-center gap-2 rounded-xl p-1.5 text-left transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-electric/50 disabled:cursor-wait disabled:opacity-60"
+        className="group flex items-center gap-2.5 rounded-2xl border border-transparent py-1.5 pl-1.5 pr-2 transition-all duration-200 hover:border-border hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-electric/50 disabled:cursor-wait disabled:opacity-60"
       >
         {/* Avatar */}
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-brand-electric/20 bg-brand-electric/10">
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-electric/10 ring-1 ring-brand-electric/15">
           {user?.image ? (
             <Image
               src={user.image}
@@ -175,120 +177,187 @@ export const UserDropdown = () => {
               className="object-cover"
             />
           ) : (
-            <span className="text-xs font-bold text-brand-electric">
+            <span className="text-xs font-bold tracking-wide text-brand-electric">
               {initials}
             </span>
           )}
+
+          <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500" />
         </span>
 
-        {/* User identity */}
+        {/* Identity */}
         <span className="hidden min-w-0 text-left lg:block">
-          <span className="block max-w-32 truncate text-xs font-semibold text-foreground">
+          <span className="block max-w-36 truncate text-xs font-semibold text-foreground">
             {loading ? "Loading account..." : fullName}
           </span>
-
-          <span className="block max-w-32 truncate text-[10px] text-muted-foreground">
+          <span className="mt-0.5 block max-w-36 truncate text-[10px] text-muted-foreground">
             {user?.email ?? "Administrator"}
           </span>
         </span>
 
         <ChevronDown
           size={15}
+          strokeWidth={1.8}
           className={`hidden shrink-0 text-muted-foreground transition-transform duration-200 sm:block ${
-            dropdownOpen ? "rotate-180" : ""
+            dropdownOpen ? "rotate-180 text-brand-electric" : "group-hover:text-foreground"
           }`}
         />
       </button>
 
-      {/* Dropdown panel */}
+      {/* Account menu */}
       <div
-        className={`absolute right-0 top-full z-[100] mt-3 w-64 origin-top-right rounded-2xl border border-border bg-card p-2 shadow-premium-md transition-all duration-200 ${
-          dropdownOpen
-            ? "visible translate-y-0 scale-100 opacity-100"
-            : "invisible pointer-events-none -translate-y-2 scale-95 opacity-0"
-        }`}
+        id="admin-account-menu"
         role="menu"
         aria-label="Administrator account menu"
         aria-hidden={!dropdownOpen}
+        className={`absolute right-0 top-full z-[100] mt-3 w-[min(19rem,calc(100vw-2rem))] origin-top-right rounded-2xl border border-border bg-card p-2 shadow-premium-md transition-all duration-200 ${
+          dropdownOpen
+            ? "visible translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none invisible -translate-y-2 scale-[0.97] opacity-0"
+        }`}
       >
-        {/* User information */}
-        <div className="flex items-center gap-3 rounded-xl bg-surface-subtle p-3">
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-brand-electric/20 bg-brand-electric/10">
-            {user?.image ? (
-              <Image
-                src={user.image}
-                alt=""
-                fill
-                sizes="44px"
-                unoptimized
-                className="object-cover"
-              />
-            ) : (
-              <span className="text-sm font-bold text-brand-electric">
-                {initials}
-              </span>
-            )}
-          </div>
+        {/* Profile summary */}
+        <div className="relative overflow-hidden rounded-xl border border-border/70 bg-surface-subtle p-3.5">
+          <div className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-brand-electric/10 blur-2xl" />
 
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-bold text-foreground">
-              {loading ? "Loading..." : fullName}
-            </p>
+          <div className="relative flex items-center gap-3">
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-electric/10 ring-1 ring-brand-electric/20">
+              {user?.image ? (
+                <Image
+                  src={user.image}
+                  alt=""
+                  fill
+                  sizes="48px"
+                  unoptimized
+                  className="object-cover"
+                />
+              ) : (
+                <span className="text-sm font-bold tracking-wide text-brand-electric">
+                  {initials}
+                </span>
+              )}
+            </div>
 
-            <p className="mt-1 truncate text-[10px] text-muted-foreground">
-              {user?.email ?? ""}
-            </p>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-bold text-foreground">
+                {loading ? "Loading..." : fullName}
+              </p>
 
-            <span className="mt-1.5 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wider text-brand-electric">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-electric" />
-              Administrator
-            </span>
+              <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                {user?.email ?? " "}
+              </p>
+
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-brand-electric/15 bg-brand-electric/5 px-2 py-1">
+                <ShieldCheck
+                  size={11}
+                  className="text-brand-electric"
+                />
+                <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-brand-electric">
+                  Administrator
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Error message */}
+        {/* Error */}
         {error && (
-          <p className="px-3 py-2 text-[10px] text-red-500">
-            {error}
-          </p>
+          <div
+            role="alert"
+            className="mx-1 mt-2 rounded-lg border border-red-500/15 bg-red-500/5 px-3 py-2"
+          >
+            <p className="text-[11px] leading-relaxed text-red-500">
+              {error}
+            </p>
+          </div>
         )}
 
-        {/* Menu links */}
-        <div className="mt-2 space-y-1">
+        {/* Account navigation */}
+        <div className="px-2 pb-1 pt-3">
+          <p className="px-2 pb-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70">
+            Account
+          </p>
+
           <Link
             href="/admin/profile"
             role="menuitem"
             onClick={() => setDropdownOpen(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-brand-electric/5 hover:text-brand-electric"
+            className="group flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-200 hover:bg-brand-electric/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-electric/40"
           >
-            <UserRound size={16} />
-            My profile
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-subtle text-muted-foreground transition-colors group-hover:bg-brand-electric/10 group-hover:text-brand-electric">
+              <UserRound size={15} strokeWidth={1.8} />
+            </span>
+
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-semibold text-foreground">
+                My profile
+              </span>
+              <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                View your personal information
+              </span>
+            </span>
+
+            <ArrowUpRight
+              size={14}
+              className="text-muted-foreground/50 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-electric"
+            />
           </Link>
 
           <Link
-            href="/admin/profile/settings"
+            href="/admin/settings"
             role="menuitem"
             onClick={() => setDropdownOpen(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-brand-electric/5 hover:text-brand-electric"
+            className="group flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-200 hover:bg-brand-electric/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-electric/40"
           >
-            <Settings size={16} />
-            Account settings
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-subtle text-muted-foreground transition-colors group-hover:bg-brand-electric/10 group-hover:text-brand-electric">
+              <Settings size={15} strokeWidth={1.8} />
+            </span>
+
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-semibold text-foreground">
+                Account settings
+              </span>
+              <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                Manage your account preferences
+              </span>
+            </span>
+
+            <ArrowUpRight
+              size={14}
+              className="text-muted-foreground/50 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-electric"
+            />
           </Link>
         </div>
 
-        <div className="my-2 border-t border-border" />
+        {/* Sign out */}
+        <div className="mx-2 my-2 border-t border-border" />
 
-        {/* Logout */}
-        <button
-          type="button"
-          role="menuitem"
-          onClick={handleLogout}
-          disabled={loggingOut}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-red-500 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <LogOut size={16} />
-          {loggingOut ? "Signing out..." : "Sign out"}
-        </button>
+        <div className="px-2 pb-1">
+          <button
+            type="button"
+            role="menuitem"
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="group flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-200 hover:bg-red-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-500/5 text-red-500 transition-colors group-hover:bg-red-500/10">
+              {loggingOut ? (
+                <LoaderCircle size={15} className="animate-spin" />
+              ) : (
+                <LogOut size={15} strokeWidth={1.8} />
+              )}
+            </span>
+
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-semibold text-red-500">
+                {loggingOut ? "Signing out..." : "Sign out"}
+              </span>
+              <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                End your administrator session
+              </span>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

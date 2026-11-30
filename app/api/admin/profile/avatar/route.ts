@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
     }
 
     const uploaded = await uploadToCloudinary(buffer, {
-      folder: "gfa/admin",
+      folder: "gfa/users",
       resourceType: "image",
       originalFilename: file.name,
     });

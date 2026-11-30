@@ -1,17 +1,24 @@
-
+import { HeaderStats } from "@/components/admin/Headers/HeaderStats";
 import { CardSettings } from "@/components/admin/Cards/CardSettings";
-import { CardProfile } from "@/components/admin/Cards/CardProfile";
+
 
 export default function SettingsPage() {
   return (
-    <div className="flex flex-wrap">
-      <div className="w-full px-4 lg:w-8/12">
-        <CardSettings />
-      </div>
+    <>
+      <HeaderStats
+        eyebrow="Workspace preferences"
+        contextLabel="Your account"
+        title="Your settings."
+        highlight="Your control."
+        description="Manage your account security and personalise your Go Far Agency workspace."
+        showWorkspaceCard={false}
+      />
 
-      <div className="w-full px-4 lg:w-4/12">
-        <CardProfile />
+      <div className="relative z-10 -mt-24 flex flex-wrap">
+        <div className="mb-12 w-full">
+          <CardSettings />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

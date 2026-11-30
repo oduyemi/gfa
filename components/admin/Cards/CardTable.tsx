@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Search,
   RefreshCw,
@@ -210,25 +211,34 @@ export const CardTable = () => {
     pending: 0,
     treated: 0,
   });
-
-  const [searchInput, setSearchInput] = useState("");
-  const [search, setSearch] = useState("");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const urlSearch = searchParams.get("search")?.trim() ?? "";
+  const [searchInput, setSearchInput] = useState(urlSearch);
+  const [search, setSearch] = useState(urlSearch);
   const [status, setStatus] = useState("");
   const [service, setService] = useState("");
   const [sort, setSort] = useState<"newest" | "oldest">("newest");
   const [limit, setLimit] = useState(10);
-
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [selectedEnquiry, setSelectedEnquiry] =
-    useState<EnquiryRecord | null>(null);
-
+  const [selectedEnquiry, setSelectedEnquiry] = useState<EnquiryRecord | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    setSearchInput(urlSearch);
+    setSearch(urlSearch);
+  
+    setPagination((current) => ({
+      ...current,
+      page: 1,
+    }));
+  }, [urlSearch]);
 
   const surface =
     "border-[#E7E2D8] bg-[#FFFEFB] text-[#111318] shadow-[0_18px_55px_-35px_rgba(9,10,12,0.28)] dark:border-white/10 dark:bg-[#101116] dark:text-[#F8F7F2] dark:shadow-black/40";
@@ -352,11 +362,13 @@ export const CardTable = () => {
     setService("");
     setSort("newest");
     setLimit(10);
-
+  
     setPagination((current) => ({
       ...current,
       page: 1,
     }));
+  
+    router.replace(pathname, { scroll: false });
   };
 
   const updateStatus = async (enquiry: EnquiryRecord) => {
@@ -876,7 +888,7 @@ export const CardTable = () => {
             <div className="hidden w-full overflow-x-auto md:block">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="bg-[#F8F7F2] text-[#737987] dark:beblack">
+                  <tr className="bg-[#F8F7F2] text-[#737987] dark:bg-[#191A21] dark:text-[#B8C2D1]">
                     {[
                       "Enquiry",
                       "Service",

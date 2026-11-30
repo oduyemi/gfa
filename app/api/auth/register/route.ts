@@ -1,182 +1,181 @@
 import { NextRequest, NextResponse } from "next/server";
+import User from "@/models/user.model";
+import AdminInvitation from "@/models/adminInvitation.model";
 import { dbConnect } from "@/utils/db";
 import { getCurrentUser, requireRole } from "@/utils/auth";
-import AdminInvitation from "@/models/adminInvitation.model";
-import User from "@/models/user.model";
 import {
-  generateSetupToken,
-  generateInvitationOtp,
   generateTemporaryPassword,
+  generateInvitationOtp,
   hashSecret,
   getExpiration,
-  INVITATION_TTL_MINUTES,
+  generateSetupToken,
   hashSetupToken,
 } from "@/utils/admin-invitation";
-import { sendAdminInvitationMail } from "@/helper/sendOnboardingMail";
+import { sendAccountInvitationMail } from "@/helper/sendOnboardingMail";
 
+const INVITATION_TTL_MINUTES = 45;
 
+const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: NextRequest) {
   try {
     await dbConnect();
     const currentUser = await getCurrentUser();
-    const authorizationError = requireRole(currentUser, ["admin"]);
-    if (authorizationError) return authorizationError;
     if (!currentUser) {
       return NextResponse.json(
-        { error: "Unauthorized." },
+        { success: false, message: "Authentication required." },
         { status: 401 }
       );
     }
-
+    
+    const authError = requireRole(currentUser, ["admin"]);
+    if (authError) {return authError}
     const body = await req.json();
-    const { fname, lname, email, phone } = body;
-    if (
-      typeof fname !== "string" ||
-      typeof lname !== "string" ||
-      typeof email !== "string" ||
-      typeof phone !== "string"
-    ) {
+    const fname = String(body.fname || "").trim();
+    const lname = String(body.lname || "").trim();
+    const email = String(body.email || "").trim().toLowerCase();
+    const phone = String(body.phone || "").trim();
+    const role = body.role;
+
+    if (!fname || !lname || !email || !phone || !role) {
       return NextResponse.json(
-        { error: "All fields are required." },
+        { success: false, message: "Please provide all required fields." },
         { status: 400 }
       );
     }
 
-    const normalizedFname = fname.trim();
-    const normalizedLname = lname.trim();
-    const normalizedEmail = email.trim().toLowerCase();
-    const normalizedPhone = phone.trim();
-    if (
-      !normalizedFname ||
-      !normalizedLname ||
-      !normalizedEmail ||
-      !normalizedPhone
-    ) {
+    if (!validEmail.test(email)) {
       return NextResponse.json(
-        { error: "All fields are required." },
+        { success: false, message: "Please provide a valid email address." },
         { status: 400 }
       );
     }
 
-    if (
-      normalizedFname.length > 100 ||
-      normalizedLname.length > 100 ||
-      normalizedEmail.length > 254 ||
-      normalizedPhone.length > 20
-    ) {
+    if (!["admin", "user"].includes(role)) {
       return NextResponse.json(
-        { error: "One or more fields exceed the allowed length." },
-        { status: 400 }
-      );
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phoneRegex = /^\+?[0-9\s\-()]{7,20}$/;
-    if (!emailRegex.test(normalizedEmail)) {
-      return NextResponse.json(
-        { error: "Please provide a valid email address." },
-        { status: 400 }
-      );
-    }
-
-    if (!phoneRegex.test(normalizedPhone)) {
-      return NextResponse.json(
-        { error: "Please provide a valid phone number." },
+        { success: false, message: "Invalid account role." },
         { status: 400 }
       );
     }
 
     const existingUser = await User.findOne({
-      email: normalizedEmail,
-    }).lean();
+      $or: [{ email }, { phone }],
+    }).select("_id email phone");
 
     if (existingUser) {
+      const message =
+        existingUser.email === email
+          ? "An account with this email address already exists."
+          : "An account with this phone number already exists.";
+
       return NextResponse.json(
-        { error: "An account with this email already exists." },
+        { success: false, message },
+        { status: 409 }
+      );
+    }
+
+    // Remove an expired pending invitation for this email, if one exists.
+    await AdminInvitation.deleteMany({
+      email,
+      expiresAt: { $lte: new Date() },
+    });
+
+    const existingInvitation = await AdminInvitation.findOne({ email });
+
+    if (existingInvitation) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "An invitation has already been sent to this email address.",
+        },
         { status: 409 }
       );
     }
 
     const temporaryPassword = generateTemporaryPassword();
-    const invitationOtp = generateInvitationOtp();
-    const [temporaryPasswordHash, invitationOtpHash] = await Promise.all([hashSecret(temporaryPassword), hashSecret(invitationOtp)]);
+    const otp = generateInvitationOtp();
     const setupToken = generateSetupToken();
-    const setupTokenHash = hashSetupToken(setupToken);
-    const expiresAt = getExpiration(INVITATION_TTL_MINUTES);
-    const setupExpiresAt = expiresAt;
-    await AdminInvitation.deleteOne({email: normalizedEmail});
+
     const invitation = await AdminInvitation.create({
-      fname: normalizedFname,
-      lname: normalizedLname,
-      email: normalizedEmail,
-      phone: normalizedPhone,
-      role: "admin",
-      temporaryPasswordHash,
-      invitationOtpHash,
-      expiresAt,
+      fname,
+      lname,
+      email,
+      phone,
+      role,
+      temporaryPasswordHash: await hashSecret(temporaryPassword),
+      invitationOtpHash: await hashSecret(otp),
+      expiresAt: getExpiration(INVITATION_TTL_MINUTES),
       attempts: 0,
-      setupTokenHash,
-      setupExpiresAt,
+      setupTokenHash: await hashSetupToken(setupToken),
+      setupExpiresAt: getExpiration(INVITATION_TTL_MINUTES),
       verifiedAt: null,
       createdBy: currentUser._id,
     });
 
-    const activationUrl = `${process.env.NEXT_PUBLIC_APP_URL}/activate-account?token=${encodeURIComponent(setupToken)}`;
+    const setupUrl = `${
+      process.env.NEXT_PUBLIC_APP_URL
+    }/account/setup?token=${encodeURIComponent(setupToken)}`;
+
     try {
-      await sendAdminInvitationMail(
-        normalizedEmail,
-        invitationOtp,
-        activationUrl,
-        INVITATION_TTL_MINUTES
-      );
-    } catch (emailError) {
-      console.error("ADMIN INVITATION EMAIL ERROR:", emailError);
-
-      await AdminInvitation.deleteOne({
-        _id: invitation._id,
+      await sendAccountInvitationMail({
+        recipient: email,
+        fname,
+        otp,
+        activationUrl: setupUrl,
+        role,
+        expiresInMinutes: INVITATION_TTL_MINUTES,
       });
-
-      return NextResponse.json(
-        {
-          error:
-            "Invitation was created, but the email could not be delivered. Please try again.",
-        },
-        { status: 502 }
-      );
+    } catch (emailError) {
+      await AdminInvitation.findByIdAndDelete(invitation._id);
+      throw emailError;
     }
 
     return NextResponse.json(
       {
         success: true,
-        message: "Admin invitation created and email sent successfully.",
-        invitation: {
+        message: `The ${role === "admin" ? "administrator" : "user"} invitation has been sent successfully.`,
+        data: {
           id: invitation._id,
-          email: invitation.email,
+          email,
+          role,
           expiresAt: invitation.expiresAt,
-          expiresInMinutes: INVITATION_TTL_MINUTES,
         },
         ...(process.env.NODE_ENV !== "production" && {
-          developmentCredentials: {
-            temporaryPassword,
-            invitationOtp,
+          development: {
+            otp,
+            setupToken,
+            setupUrl,
           },
         }),
       },
       { status: 201 }
     );
-  } catch (error: any) {
-    console.error("ADMIN INVITATION ERROR:", error);
+  } catch (error: unknown) {
+    console.error("Account invitation error:", error);
 
-    if (error?.code === 11000) {
+    // Handles a duplicate-email race between simultaneous requests.
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === 11000
+    ) {
       return NextResponse.json(
-        { error: "An account or invitation already exists for this email." },
+        {
+          success: false,
+          message: "An invitation already exists for this email address.",
+        },
         { status: 409 }
       );
     }
 
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Unable to send the invitation.";
+
     return NextResponse.json(
-      { error: "Internal server error." },
+      { success: false, message },
       { status: 500 }
     );
   }

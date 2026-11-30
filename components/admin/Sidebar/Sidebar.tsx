@@ -1,6 +1,4 @@
-
 "use client";
-
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -73,13 +71,13 @@ const navigationGroups: NavigationGroup[] = [
     links: [
       {
         label: "Manage Admins",
-        href: "/admin/auth/users",
+        href: "/admin/manage-admin",
         icon: Users,
         description: "Administrator accounts",
       },
       {
         label: "Create Admin",
-        href: "/admin/auth/register",
+        href: "/admin/create-users",
         icon: UserPlus,
         description: "Invite an administrator",
       },
@@ -148,19 +146,17 @@ export const Sidebar = ({
     };
   }, [sidebarOpen]);
 
-  const handleEnquirySearch = (
-    event: FormEvent<HTMLFormElement>
-  ) => {
+  const handleEnquirySearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
+  
     const query = enquirySearch.trim();
-
+  
     router.push(
       query
         ? `/admin/enquiries?search=${encodeURIComponent(query)}`
         : "/admin/enquiries"
     );
-
+  
     closeSidebar();
   };
 

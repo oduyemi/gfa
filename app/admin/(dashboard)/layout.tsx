@@ -2,11 +2,8 @@ import { Suspense, type ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/utils/auth";
 import { dbConnect } from "@/utils/db";
-import Enquiry, { EnquiryStatus } from "@/models/enquiry.model";
-import MailingList from "@/models/mailinglist.model";
 import { AdminNavbar } from "@/components/admin/Navbars/AdminNavbar";
 import { Sidebar } from "@/components/admin/Sidebar/Sidebar";
-import { HeaderStats } from "@/components/admin/Headers/HeaderStats";
 import { FooterAdmin } from "@/components/admin/Footers/FooterAdmin";
 
 interface AdminLayoutProps {
@@ -52,25 +49,6 @@ async function ProtectedAdminLayout({
     redirect("/unauthorized");
   }
 
-  const [
-    totalEnquiries,
-    pendingEnquiries,
-    treatedEnquiries,
-    totalSubscribers,
-  ] = await Promise.all([
-    Enquiry.countDocuments(),
-    Enquiry.countDocuments({status: EnquiryStatus.PENDING}),
-    Enquiry.countDocuments({status: EnquiryStatus.TREATED}),
-    MailingList.countDocuments(),
-  ]);
-
-  const stats = {
-    totalEnquiries,
-    pendingEnquiries,
-    treatedEnquiries,
-    totalSubscribers,
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       <Sidebar />
@@ -78,9 +56,7 @@ async function ProtectedAdminLayout({
       <div className="relative min-h-screen md:ml-64">
         <AdminNavbar />
 
-        <HeaderStats stats={stats} />
-
-        <main className="relative mx-auto -mt-24 w-full px-4 pb-8 sm:px-6 lg:px-10">
+        <main className="relative mx-auto w-full px-4 pb-8 sm:px-6 lg:px-10">
           <div className="relative z-10 min-h-[400px]">
             {children}
           </div>

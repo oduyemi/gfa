@@ -1,25 +1,27 @@
-import mongoose, { Document, Schema, Types } from "mongoose";
+import mongoose, { Schema, model, models, type Document, Types } from "mongoose";
 
+export type InvitationRole = "admin" | "user";
 
 export interface IAdminInvitation extends Document {
+  _id: Types.ObjectId;
   fname: string;
   lname: string;
   email: string;
   phone: string;
-  role: "admin";
-  temporaryPasswordHash: string | null;
+  role: InvitationRole;
+  temporaryPasswordHash: string;
   invitationOtpHash: string;
   expiresAt: Date;
   attempts: number;
-  setupTokenHash: string | null;
-  setupExpiresAt: Date | null;
-  verifiedAt: Date | null;
+  setupTokenHash: string;
+  setupExpiresAt: Date;
+  verifiedAt?: Date | null;
   createdBy: Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
 }
 
-const adminInvitationSchema = new Schema<IAdminInvitation>(
+const AdminInvitationSchema = new Schema<IAdminInvitation>(
   {
     fname: {
       type: String,
@@ -44,22 +46,18 @@ const adminInvitationSchema = new Schema<IAdminInvitation>(
     },
     role: {
       type: String,
-      enum: ["admin"],
-      default: "admin",
+      enum: ["admin", "user"],
       required: true,
+      default: "admin",
     },
-
     temporaryPasswordHash: {
       type: String,
-      default: null,
-      select: false,
+      required: true,
     },
     invitationOtpHash: {
       type: String,
       required: true,
-      select: false,
     },
-
     expiresAt: {
       type: Date,
       required: true,
@@ -68,22 +66,18 @@ const adminInvitationSchema = new Schema<IAdminInvitation>(
       type: Number,
       default: 0,
     },
-
     setupTokenHash: {
       type: String,
-      default: null,
-      select: false,
+      required: true,
     },
     setupExpiresAt: {
       type: Date,
-      default: null,
-      select: false,
+      required: true,
     },
     verifiedAt: {
       type: Date,
       default: null,
     },
-
     createdBy: {
       type: Schema.Types.ObjectId,
       ref: "User",
@@ -95,19 +89,7 @@ const adminInvitationSchema = new Schema<IAdminInvitation>(
   }
 );
 
-adminInvitationSchema.index(
-  { expiresAt: 1 },
-  { expireAfterSeconds: 0 }
-);
-
-adminInvitationSchema.index(
-  { email: 1 },
-  { unique: true }
-);
-
-const AdminInvitation = mongoose.models.AdminInvitation || mongoose.model<IAdminInvitation>(
-    "AdminInvitation",
-    adminInvitationSchema
-  );
-
+AdminInvitationSchema.index({ email: 1 }, { unique: true });
+AdminInvitationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+const AdminInvitation = models.AdminInvitation || model<IAdminInvitation>("AdminInvitation", AdminInvitationSchema);
 export default AdminInvitation;

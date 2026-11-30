@@ -1,17 +1,93 @@
 import { escapeHtml } from "@/utils/escapeHtml";
 import { sendEmailWithRetry } from "./emailLogic";
+
+
 const APP_NAME = "Go Far Agency";
 const BRAND_COLOR = "#1265F4";
 const INVITATION_TTL_MINUTES = 45;
 
 
-export const sendAdminInvitationMail = async (
-  recipient: string,
-  otp: string,
-  activationUrl: string,
-  expiresInMinutes = INVITATION_TTL_MINUTES) => {
+export type AccountRole = "admin" | "user";
+
+
+interface AccountInvitationMailParams {
+  recipient: string;
+  fname: string;
+  otp: string;
+  activationUrl: string;
+  role: AccountRole;
+  expiresInMinutes?: number;
+}
+
+interface AccountOnboardingMailParams {
+  recipient: string;
+  fname: string;
+  loginUrl: string;
+  role: AccountRole;
+}
+
+const getRoleDetails = (role: AccountRole) => {
+  if (role === "admin") {
+    return {
+      accountName: "administrator account",
+      accountTitle: "Administrator",
+      teamName: "Admin Team",
+      invitationSubject: `Administrator Invitation — ${APP_NAME}`,
+      onboardingSubject: `Welcome to the ${APP_NAME} Admin Team`,
+      invitationDescription: `
+        You have been invited to join the
+        <strong>${APP_NAME} Admin Team</strong>.
+        We're pleased to welcome you and look forward to having you
+        contribute to the team.
+      `,
+      onboardingDescription: `
+        Congratulations! Your administrator account has been successfully
+        activated, and your permanent password has been set.
+      `,
+      accessDescription: `
+        You can now access your administrator dashboard using your email
+        address and the password you created during activation.
+      `,
+    };
+  }
+
+  return {
+    accountName: "user account",
+    accountTitle: "User",
+    teamName: APP_NAME,
+    invitationSubject: `Account Invitation — ${APP_NAME}`,
+    onboardingSubject: `Welcome to ${APP_NAME}!`,
+    invitationDescription: `
+      You have been invited to create an account with
+      <strong>${APP_NAME}</strong>.
+      We're pleased to welcome you and look forward to having you
+      as part of our community.
+    `,
+    onboardingDescription: `
+      Congratulations! Your ${APP_NAME} account has been successfully
+      activated, and your permanent password has been set.
+    `,
+    accessDescription: `
+      You can now sign in to your account using your email address
+      and the password you created during activation.
+    `,
+  };
+};
+
+
+export const sendAccountInvitationMail = async ({
+  recipient,
+  fname,
+  otp,
+  activationUrl,
+  role,
+  expiresInMinutes = INVITATION_TTL_MINUTES,
+}: AccountInvitationMailParams) => {
+  const safeFname = escapeHtml(fname);
   const safeOtp = escapeHtml(otp);
   const safeActivationUrl = escapeHtml(activationUrl);
+
+  const roleDetails = getRoleDetails(role);
 
   const htmlContent = `
     <div style="
@@ -27,18 +103,15 @@ export const sendAdminInvitationMail = async (
         </h2>
       </div>
 
-      <p>Hello,</p>
+      <p>Hello ${safeFname},</p>
 
       <p>
-        You have been invited to join the
-        <strong>${APP_NAME} Admin Team</strong>.
-        We're pleased to welcome you and look forward to having you
-        contribute to the team.
+        ${roleDetails.invitationDescription}
       </p>
 
       <p>
-        To activate your administrator account, complete the verification
-        process using the activation code below.
+        To activate your ${roleDetails.accountName}, complete the
+        verification process using the activation code below.
       </p>
 
       <div style="
@@ -121,7 +194,7 @@ export const sendAdminInvitationMail = async (
       </p>
 
       <p>
-        We look forward to having you on the team.
+        We look forward to having you on board.
       </p>
 
       <p>
@@ -139,19 +212,22 @@ export const sendAdminInvitationMail = async (
 
   await sendEmailWithRetry(
     recipient,
-    `Admin Invitation — ${APP_NAME}`,
+    roleDetails.invitationSubject,
     htmlContent
   );
 };
 
 
-export const sendAdminOnboardingMail = async (
-  recipient: string,
-  fname: string,
-  loginUrl: string
-) => {
+export const sendOnboardingMail = async ({
+  recipient,
+  fname,
+  loginUrl,
+  role,
+}: AccountOnboardingMailParams) => {
   const safeFname = escapeHtml(fname);
   const safeLoginUrl = escapeHtml(loginUrl);
+
+  const roleDetails = getRoleDetails(role);
 
   const htmlContent = `
     <div style="
@@ -170,8 +246,7 @@ export const sendAdminOnboardingMail = async (
       <p>Hi ${safeFname},</p>
 
       <p>
-        Congratulations! Your administrator account has been successfully
-        activated, and your permanent password has been set.
+        ${roleDetails.onboardingDescription}
       </p>
 
       <div style="
@@ -186,8 +261,7 @@ export const sendAdminOnboardingMail = async (
         </h3>
 
         <p style="margin-bottom: 0;">
-          You can now access your administrator account using your email
-          address and the password you created during activation.
+          ${roleDetails.accessDescription}
         </p>
       </div>
 
@@ -209,8 +283,8 @@ export const sendAdminOnboardingMail = async (
       </p>
 
       <p>
-        Thank you for joining ${APP_NAME}. We look forward to working
-        together and accomplishing great things.
+        Thank you for joining ${APP_NAME}.
+        We look forward to having you with us.
       </p>
 
       <p>
@@ -228,7 +302,7 @@ export const sendAdminOnboardingMail = async (
 
   await sendEmailWithRetry(
     recipient,
-    `Welcome Aboard — ${APP_NAME}`,
+    roleDetails.onboardingSubject,
     htmlContent
   );
 };
