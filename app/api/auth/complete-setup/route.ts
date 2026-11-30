@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
       await sendOnboardingMail({
         recipient: newUser.email,
         fname: newUser.fname,
-        loginUrl: `${process.env.NEXT_PUBLIC_APP_URL}/login`,
+        loginUrl: `${process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "")}/admin/login`,
         role: "admin",
       });
     } catch (emailError) {

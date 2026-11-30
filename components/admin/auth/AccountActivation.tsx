@@ -45,15 +45,12 @@ export const AccountActivation = () => {
 
   const token = searchParams.get("token");
   const startedRef = useRef(false);
-
   const [pageStatus, setPageStatus] = useState<PageStatus>("initializing");
   const [pageMessage, setPageMessage] = useState("");
-
   const [otp, setOtp] = useState("");
   const [otpLoading, setOtpLoading] = useState(false);
   const [otpError, setOtpError] = useState("");
   const [remainingAttempts, setRemainingAttempts] = useState<number | null>(null);
-
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -61,7 +58,6 @@ export const AccountActivation = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [passwordError, setPasswordError] = useState("");
-
   const [activated, setActivated] = useState(false);
   const [redirectCountdown, setRedirectCountdown] = useState(3);
 
@@ -135,8 +131,9 @@ export const AccountActivation = () => {
     event.preventDefault();
     setOtpError("");
 
-    if (!/^\d{6}$/.test(otp)) {
-      setOtpError("Enter the six-digit verification code.");
+    const normalizedOtp = otp.trim();
+    if (!/^[\x21-\x7E]{6}$/.test(normalizedOtp)) {
+      setOtpError("Enter a valid six-character verification code.");
       return;
     }
 
@@ -149,7 +146,7 @@ export const AccountActivation = () => {
           "Content-Type": "application/json",
         },
         credentials: "include",
-        body: JSON.stringify({ otp }),
+        body: JSON.stringify({ otp: normalizedOtp }),
       });
 
       const data = await response.json();
@@ -236,7 +233,7 @@ export const AccountActivation = () => {
     if (!activated) return;
 
     if (redirectCountdown <= 0) {
-      router.replace("/login?activated=success");
+      router.replace("/admin/login?activated=success");
       return;
     }
 
@@ -558,7 +555,7 @@ export const AccountActivation = () => {
 
             <button
               type="button"
-              onClick={() => router.replace("/login?activated=success")}
+              onClick={() => router.replace("/admin/login?activated=success")}
               className="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand-electric px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-electric/20 transition hover:-translate-y-0.5 hover:bg-electric-700"
             >
               Continue to login
@@ -641,21 +638,20 @@ export const AccountActivation = () => {
                     id="invitation-otp"
                     name="otp"
                     type="text"
-                    inputMode="numeric"
+                    inputMode="text"
                     autoComplete="one-time-code"
-                    pattern="[0-9]{6}"
                     maxLength={6}
                     value={otp}
                     onChange={(event) => {
-                      setOtp(
-                        event.target.value.replace(/\D/g, "").slice(0, 6)
-                      );
+                      setOtp(event.target.value.slice(0, 6));
                       setOtpError("");
                     }}
-                    placeholder="000000"
+                    placeholder="A@7#B!"
                     disabled={otpLoading}
                     required
-                    className="h-[68px] w-full rounded-2xl border border-[#E1E2E5] bg-[#FAFAF8] px-4 text-center font-mono text-2xl font-bold tracking-[0.65em] text-[#17191F] outline-none transition placeholder:text-[#C5C7CB] hover:border-[#B9C9E8] focus:border-brand-electric focus:bg-white focus:ring-4 focus:ring-brand-electric/10 disabled:opacity-60 dark:border-input dark:bg-background dark:text-white/50 dark:placeholder:text-gray-600 dark:focus:bg-background sm:text-3xl"
+                    spellCheck={false}
+                    autoCapitalize="off"
+                    className="h-[68px] w-full rounded-2xl border border-[#E1E2E5] bg-[#FAFAF8] px-4 text-center font-mono text-2xl font-bold tracking-[0.35em] text-[#17191F] outline-none transition placeholder:text-[#C5C7CB] hover:border-[#B9C9E8] focus:border-brand-electric focus:bg-white focus:ring-4 focus:ring-brand-electric/10 disabled:opacity-60 dark:border-input dark:bg-background dark:text-white/50 dark:placeholder:text-gray-600 dark:focus:bg-background sm:text-3xl"
                   />
 
                   {/* OTP progress */}
