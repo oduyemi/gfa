@@ -1,0 +1,37 @@
+{
+    "id": "/",
+    "name": "Go Far Agency",
+    "short_name": "Go Far",
+    "description": "A UK digital agency providing creative services, digital marketing and managed virtual assistance to help businesses grow.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#FAFAF9",
+    "theme_color": "#090A0C",
+    "categories": [
+      "business",
+      "productivity"
+    ],
+    "icons": [
+      {
+        "src": "/logo192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/logo512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/apple-touch-icon.png",
+        "sizes": "180x180",
+        "type": "image/png",
+        "purpose": "any"
+      }
+    ]
+  }
+  
