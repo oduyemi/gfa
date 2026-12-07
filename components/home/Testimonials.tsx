@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
@@ -23,29 +23,165 @@ type TestimonialsProps = {
   testimonials?: Testimonial[];
 };
 
+type TestimonialCardProps = {
+  testimonial: Testimonial;
+  index: number;
+  total: number;
+};
+
+const getInitials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+function TestimonialCard({
+  testimonial,
+  index,
+  total,
+}: TestimonialCardProps) {
+  return (
+    <article className="grid h-[620px] overflow-hidden rounded-[1.5rem] bg-[#F8F7F2] dark:bg-[#111318] sm:h-[560px] lg:h-[480px] lg:grid-cols-[1fr_0.34fr]">
+      {/* Main quote */}
+      <div className="relative flex min-h-0 min-w-0 flex-col justify-between overflow-hidden p-6 sm:p-9 lg:p-11">
+        <Quote
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-4 top-8 h-36 w-36 rotate-180 text-brand-electric/[0.055] sm:h-48 sm:w-48"
+          strokeWidth={1.2}
+        />
+
+        <div className="relative flex min-h-0 flex-1 flex-col">
+          <div className="mb-5 flex shrink-0 flex-wrap items-center justify-between gap-3 sm:mb-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-electric/20 bg-brand-electric/[0.07] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.15em] text-brand-electric">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-electric" />
+              {testimonial.service}
+            </span>
+
+            <span className="font-brand-display text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">
+              NOTE NO. {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+
+          <div className="relative min-h-0 flex-1 overflow-y-auto pr-2 [scrollbar-color:rgba(18,101,244,0.35)_transparent] [scrollbar-width:thin]">
+            <span
+              aria-hidden="true"
+              className="mb-2 block font-serif text-5xl leading-[0.65] text-brand-gold sm:text-6xl"
+            >
+              “
+            </span>
+
+            <blockquote className="max-w-3xl pb-3 font-brand-display text-[1.05rem] font-medium leading-[1.55] tracking-[-0.02em] text-[#17191E] dark:text-[#F7F6F2] sm:text-lg sm:leading-[1.6] lg:text-[1.35rem] lg:leading-[1.55]">
+              {testimonial.quote}
+            </blockquote>
+          </div>
+        </div>
+
+        {/* Quote footer */}
+        <div className="relative mt-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#090A0C]/10 pt-4 dark:border-white/10 sm:mt-5 sm:pt-5">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-brand-electric" />
+            <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-[#777982] dark:text-white/45 sm:text-[9px]">
+              A client note worth sharing
+            </span>
+          </div>
+
+          <span className="font-brand-display text-xs font-semibold text-[#777982] dark:text-white/45">
+            {String(index + 1).padStart(2, "0")}
+            <span className="mx-1.5 text-brand-gold">/</span>
+            {String(total).padStart(2, "0")}
+          </span>
+        </div>
+      </div>
+
+      {/* Client identity panel */}
+      <div className="relative flex min-h-0 flex-col justify-between overflow-hidden bg-[#090A0C] p-6 text-white sm:p-8 lg:p-9">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 top-10 h-56 w-56 rounded-full border border-white/[0.09]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-5 top-20 h-36 w-36 rounded-full border border-brand-electric/40"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-brand-electric/20 blur-[75px]"
+        />
+
+        <div className="relative flex items-center justify-between">
+          <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-white/45">
+            The voice behind it
+          </span>
+
+          <ArrowUpRight className="h-5 w-5 text-brand-gold" />
+        </div>
+
+        <div className="relative py-5 lg:py-3">
+          <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-[1.7rem] border border-white/15 bg-white/[0.045] sm:h-28 sm:w-28">
+            <span className="font-brand-display text-4xl font-semibold tracking-[-0.07em] text-white">
+              {getInitials(testimonial.name)}
+            </span>
+
+            <span className="absolute -right-3 -top-3 flex h-9 w-9 rotate-12 items-center justify-center rounded-xl bg-brand-gold text-[#090A0C] shadow-lg">
+              <Star className="h-4 w-4 fill-current" />
+            </span>
+          </div>
+
+          <h3 className="font-brand-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+            {testimonial.name}
+          </h3>
+
+          <p className="mt-2 text-xs leading-6 text-white/55">
+            {testimonial.role}
+            {testimonial.role && testimonial.organisation ? " · " : ""}
+            {testimonial.organisation}
+          </p>
+        </div>
+
+        <div className="relative flex items-center justify-between border-t border-white/15 pt-5">
+          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/40">
+            Go Far Agency
+          </span>
+
+          <div className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export const Testimonials = ({
   testimonials = [],
 }: TestimonialsProps) => {
-  const reduceMotion = useReducedMotion();
+  const [isMounted, setIsMounted] = useState(false);
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  if (!testimonials.length) return null;
+  const reduceMotion = useReducedMotion();
 
-  const currentTestimonial = testimonials[activeIndex];
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleSlideChange = (instance: SwiperInstance) => {
     setActiveIndex(instance.realIndex);
   };
 
-  const getInitials = (name: string) =>
-    name
-      .trim()
-      .split(/\s+/)
-      .map((part) => part[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase();
+  if (!testimonials.length) return null;
+
+  const activeTestimonialIndex = Math.min(
+    activeIndex,
+    testimonials.length - 1
+  );
 
   return (
     <section
@@ -64,7 +200,7 @@ export const Testimonials = ({
       />
 
       <div className="brand-container relative">
-        {/* Heading */}
+        {/* Section heading */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,6 +219,7 @@ export const Testimonials = ({
               </span>
 
               <span className="h-px w-10 bg-border" />
+
               <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                 Client stories
               </span>
@@ -159,142 +296,44 @@ export const Testimonials = ({
               </div>
             </div>
 
-            <Swiper
-              modules={[A11y, Keyboard]}
-              onSwiper={setSwiper}
-              onSlideChange={handleSlideChange}
-              slidesPerView={1}
-              spaceBetween={20}
-              speed={reduceMotion ? 0 : 650}
-              loop={testimonials.length > 1}
-              keyboard={{ enabled: true }}
-              grabCursor
-              observer
-              observeParents
-              a11y={{
-                prevSlideMessage: "Previous testimonial",
-                nextSlideMessage: "Next testimonial",
-              }}
-              className="testimonial-swiper !overflow-hidden !rounded-[1.5rem]"
-            >
-
-              {testimonials.map((testimonial, index) => (
-                <SwiperSlide key={testimonial.id ?? testimonial.name}> 
-                  <article className="grid h-[620px] overflow-hidden rounded-[1.5rem] bg-[#F8F7F2] dark:bg-[#111318] sm:h-[560px] lg:h-[480px] lg:grid-cols-[1fr_0.34fr]">
-                    {/* Main quote */}
-                    <div className="relative flex min-h-0 min-w-0 flex-col justify-between overflow-hidden p-6 sm:p-9 lg:p-11">
-                      <Quote
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-4 top-8 h-36 w-36 rotate-180 text-brand-electric/[0.055] sm:h-48 sm:w-48"
-                        strokeWidth={1.2}
-                      />
-
-                      <div className="relative flex min-h-0 flex-1 flex-col">
-                        <div className="mb-5 flex shrink-0 flex-wrap items-center justify-between gap-3 sm:mb-7">
-                          <span className="inline-flex items-center gap-2 rounded-full border border-brand-electric/20 bg-brand-electric/[0.07] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.15em] text-brand-electric">
-                            <span className="h-1.5 w-1.5 rounded-full bg-brand-electric" />
-                            {testimonial.service}
-                          </span>
-
-                          <span className="font-brand-display text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">
-                            NOTE NO. {String(index + 1).padStart(2, "0")}
-                          </span>
-                        </div>
-
-                        <div className="relative min-h-0 flex-1 overflow-y-auto pr-2 [scrollbar-color:rgba(18,101,244,0.35)_transparent] [scrollbar-width:thin]">
-                          <span
-                            aria-hidden="true"
-                            className="mb-2 block font-serif text-5xl leading-[0.65] text-brand-gold sm:text-6xl"
-                          >
-                            “
-                          </span>
-
-                          <blockquote className="max-w-3xl pb-3 font-brand-display text-[1.05rem] font-medium leading-[1.55] tracking-[-0.02em] text-[#17191E] dark:text-[#F7F6F2] sm:text-lg sm:leading-[1.6] lg:text-[1.35rem] lg:leading-[1.55]">
-                            {testimonial.quote}
-                          </blockquote>
-                        </div>
-                      </div>
-
-                      {/* Quote footer */}
-                      <div className="relative mt-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#090A0C]/10 pt-4 dark:border-white/10 sm:mt-5 sm:pt-5">
-                        <div className="flex items-center gap-2">
-                          <span className="h-2 w-2 rounded-full bg-brand-electric" />
-                          <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-[#777982] dark:text-white/45 sm:text-[9px]">
-                            A client note worth sharing
-                          </span>
-                        </div>
-
-                        <span className="font-brand-display text-xs font-semibold text-[#777982] dark:text-white/45">
-                          {String(index + 1).padStart(2, "0")}
-                          <span className="mx-1.5 text-brand-gold">/</span>
-                          {String(testimonials.length).padStart(2, "0")}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Client identity panel */}
-                    <div className="relative flex min-h-0 flex-col justify-between overflow-hidden bg-[#090A0C] p-6 text-white sm:p-8 lg:p-9">
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-16 top-10 h-56 w-56 rounded-full border border-white/[0.09]"
-                      />
-
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-5 top-20 h-36 w-36 rounded-full border border-brand-electric/40"
-                      />
-
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-brand-electric/20 blur-[75px]"
-                      />
-
-                      <div className="relative flex items-center justify-between">
-                        <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-white/45">
-                          The voice behind it
-                        </span>
-
-                        <ArrowUpRight className="h-5 w-5 text-brand-gold" />
-                      </div>
-
-                      <div className="relative py-5 lg:py-3">
-                        <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-[1.7rem] border border-white/15 bg-white/[0.045] sm:h-28 sm:w-28">
-                          <span className="font-brand-display text-4xl font-semibold tracking-[-0.07em] text-white">
-                            {getInitials(testimonial.name)}
-                          </span>
-
-                          <span className="absolute -right-3 -top-3 flex h-9 w-9 rotate-12 items-center justify-center rounded-xl bg-brand-gold text-[#090A0C] shadow-lg">
-                            <Star className="h-4 w-4 fill-current" />
-                          </span>
-                        </div>
-
-                        <h3 className="font-brand-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
-                          {testimonial.name}
-                        </h3>
-
-                        <p className="mt-2 text-xs leading-6 text-white/55">
-                          {testimonial.role}
-                          {testimonial.role && testimonial.organisation ? " · " : ""}
-                          {testimonial.organisation}
-                        </p>
-                      </div>
-
-                      <div className="relative flex items-center justify-between border-t border-white/15 pt-5">
-                        <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/40">
-                          Go Far Agency
-                        </span>
-
-                        <div className="flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
-                          <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-                          <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+            {isMounted ? (
+              <Swiper
+                modules={[A11y, Keyboard]}
+                onSwiper={setSwiper}
+                onSlideChange={handleSlideChange}
+                slidesPerView={1}
+                spaceBetween={20}
+                speed={reduceMotion ? 0 : 650}
+                loop={testimonials.length > 1}
+                keyboard={{ enabled: true }}
+                grabCursor
+                observer
+                observeParents
+                a11y={{
+                  prevSlideMessage: "Previous testimonial",
+                  nextSlideMessage: "Next testimonial",
+                }}
+                className="testimonial-swiper !overflow-hidden !rounded-[1.5rem]"
+              >
+                {testimonials.map((testimonial, index) => (
+                  <SwiperSlide key={testimonial.id ?? testimonial.name}>
+                    <TestimonialCard
+                      testimonial={testimonial}
+                      index={index}
+                      total={testimonials.length}
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div className="testimonial-swiper !overflow-hidden !rounded-[1.5rem]">
+                <TestimonialCard
+                  testimonial={testimonials[0]}
+                  index={0}
+                  total={testimonials.length}
+                />
+              </div>
+            )}
           </div>
 
           {/* Navigation and pagination */}
@@ -302,8 +341,9 @@ export const Testimonials = ({
             <div className="flex items-center gap-4">
               <div className="flex items-baseline gap-1.5">
                 <span className="font-brand-display text-2xl font-semibold tabular-nums text-foreground">
-                  {String(activeIndex + 1).padStart(2, "0")}
+                  {String(activeTestimonialIndex + 1).padStart(2, "0")}
                 </span>
+
                 <span className="text-xs font-medium text-muted-foreground">
                   / {String(testimonials.length).padStart(2, "0")}
                 </span>
@@ -316,12 +356,14 @@ export const Testimonials = ({
                     type="button"
                     onClick={() => swiper?.slideToLoop(index)}
                     aria-label={`Go to testimonial ${index + 1}`}
-                    aria-current={activeIndex === index ? "true" : undefined}
+                    aria-current={
+                      activeTestimonialIndex === index ? "true" : undefined
+                    }
                     className="group flex h-8 items-center"
                   >
                     <span
                       className={`block h-[4px] rounded-full transition-all duration-500 ${
-                        activeIndex === index
+                        activeTestimonialIndex === index
                           ? "w-10 bg-brand-electric"
                           : "w-4 bg-border group-hover:bg-brand-electric/50"
                       }`}
