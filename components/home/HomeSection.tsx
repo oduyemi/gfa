@@ -26,7 +26,7 @@ export const HomeSection = ({
   return (
     <section
       id={id}
-      className={`relative py-20 sm:py-24 lg:py-28 ${className}`}
+      className={`relative py-16 sm:py-20 lg:py-24 ${className}`}
     >
       <div className="brand-container">
         {hasHeader && (

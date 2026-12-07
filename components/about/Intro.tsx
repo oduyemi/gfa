@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   BriefcaseBusiness,
@@ -8,10 +9,10 @@ import {
   Workflow,
   Layers3,
   ArrowDownRight,
-  Sparkles,
   UsersRound,
   ArrowUpRight,
 } from "lucide-react";
+
 import { HomeSection } from "../home/HomeSection";
 
 const storyHighlights = [
@@ -140,48 +141,119 @@ export const AboutIntro = () => {
       className="relative overflow-hidden bg-background"
     >
       <div className="relative">
-        {/* Introduction */}
-        <motion.div
+        <motion.section
+          variants={reveal}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={reveal}
-          className="relative grid gap-8 border-b border-border pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:pb-14"
+          viewport={{ once: true, amount: 0.15 }}
+          className="relative mb-24"
         >
-          <div>
-            <div className="mb-7 flex items-center gap-3">
-              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-muted-foreground">
-                Our story
-              </span>
-              <span className="text-[10px] font-medium tracking-[0.12em] text-muted-foreground/45">
-                / A little about us
-              </span>
+          <div className="mb-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-12">
+            <div>
+              <div className="mb-5 flex items-center gap-3">
+                <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-electric">
+                  Our story
+                </span>
+              </div>
+
+              <h2 className="max-w-3xl font-brand-display text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[4.25rem]">
+                Built on experience.
+                <span className="block text-brand-electric">
+                  Driven by what&apos;s possible.
+                </span>
+              </h2>
             </div>
 
-            <h2 className="max-w-3xl font-brand-display text-[clamp(2.8rem,5.8vw,5.4rem)] font-semibold leading-[0.94] tracking-[-0.075em] text-foreground">
-              Built on experience.
-              <span className="mt-3 block brand-gradient-text">
-                Shaped around making work easier.
-              </span>
-            </h2>
+            <div className="max-w-xl lg:justify-self-end lg:pb-2">
+              <p className="text-base leading-8 text-muted-foreground sm:text-lg">
+                We bring people, expertise and technology together to make businesses
+                and projects easier to manage, creating room for better work and
+                bigger possibilities.
+              </p>
+            </div>
           </div>
 
-          <div className="max-w-lg lg:justify-self-end lg:pb-2">
-            <span className="mb-4 block h-8 w-px bg-brand-electric/50" />
-            <p className="text-sm leading-[2] text-muted-foreground sm:text-[15px]">
-              GFA grew from hands-on experience managing projects,
-              solving operational challenges and bringing the right
-              people together. What began in the corporate contracting
-              space evolved into a wider mission: helping businesses
-              and projects move forward with the right expertise,
-              structure and support.
-            </p>
-          </div>
-        </motion.div>
+          <div className="relative">
+            <div className="grid overflow-hidden rounded-[1.75rem] border border-border bg-card lg:grid-cols-[1.12fr_0.88fr]">
+              <div className="relative min-h-[300px] overflow-hidden bg-surface-subtle sm:min-h-[420px] lg:min-h-[540px]">
+                <Image
+                  src="/images/gfateam.jpg"
+                  alt="The people behind Go Far Agency"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.035]"
+                />
 
-        {/* Story and timeline */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090A0C]/65 via-transparent to-transparent" />
+
+                <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
+                  <div>
+                    <span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.22em] text-white/65">
+                      People behind the progress
+                    </span>
+                    <p className="font-brand-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                      One connected purpose.
+                    </p>
+                  </div>
+
+                  <div className="rounded-full border border-white/25 bg-white/10 px-4 py-2 backdrop-blur-md">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+                      Go Far Agency
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Story panel */}
+              <div className="relative flex flex-col justify-between p-7 sm:p-10 lg:p-12 xl:p-14">
+                <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-brand-electric/5 blur-3xl" />
+
+                <div className="relative">
+                  <div className="mb-7 flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-brand-gold" />
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                      Why we exist
+                    </span>
+                  </div>
+
+                  <h3 className="max-w-lg font-brand-display text-3xl font-semibold leading-[1.15] tracking-[-0.035em] text-foreground sm:text-4xl">
+                    Good ideas deserve the right support to go further.
+                  </h3>
+
+                  <div className="mt-7 space-y-5 text-sm leading-7 text-muted-foreground sm:text-[15px] sm:leading-8">
+                    <p>
+                      GFA grew from hands-on experience managing projects, navigating
+                      operational challenges and finding practical ways to get things
+                      done.
+                    </p>
+
+                    <p>
+                      We understand that moving an idea forward takes more than
+                      ambition. It takes the right people, thoughtful processes and
+                      dependable execution.
+                    </p>
+
+                    <p>
+                      That understanding shapes how we work: bringing creative,
+                      technical and operational support together so our clients can
+                      focus on making meaningful progress.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="relative mt-10 border-t border-border pt-6">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    Our promise
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -bottom-2 left-8 right-8 -z-10 h-8 rounded-b-[2rem] bg-brand-electric/10 blur-xl" />
+          </div>
+        </motion.section>
+
         <div className="grid gap-14 pt-12 lg:grid-cols-[0.76fr_1.24fr] lg:gap-20 lg:pt-16 xl:gap-28">
-          {/* Perspective column */}
           <motion.aside
             initial="hidden"
             whileInView="visible"
@@ -206,11 +278,10 @@ export const AboutIntro = () => {
             </h3>
 
             <p className="mt-6 max-w-md text-sm leading-[2] text-muted-foreground sm:text-[15px]">
-              Working with people from different backgrounds and
-              across different industries taught us that good
-              outcomes depend on more than one skill or service.
-              They depend on how everything — people, expertise,
-              processes and technology — works together.
+              Working with people from different backgrounds and across
+              different industries taught us that good outcomes depend on
+              more than one skill or service. They depend on how everything
+              — people, expertise, processes and technology — works together.
             </p>
 
             {/* Principles */}
@@ -405,7 +476,7 @@ export const AboutIntro = () => {
               </div>
 
               <p className="mt-6 font-brand-display text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.065em]">
-                Making businesses and projects easier to manage,
+                Making business and projects a better experience,
                 <span className="text-brand-gold">
                   {" "}one meaningful partnership at a time.
                 </span>
@@ -415,7 +486,7 @@ export const AboutIntro = () => {
             <div className="flex items-center justify-between gap-5 border-t border-white/10 pt-5 lg:min-w-[180px] lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <div className="lg:text-right">
                 <span className="block text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
-                  We are
+                  Brought to you by
                 </span>
                 <span className="mt-2 block font-brand-display text-lg font-semibold tracking-[-0.04em] text-white">
                   Go Far Agency.

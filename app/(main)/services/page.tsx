@@ -9,6 +9,7 @@ import { ServicesCTA } from "@/components/services/CTA";
 import { AudienceSection } from "@/components/services/AudienceSection";
 import { EngagementProcess } from "@/components/services/EngagementProcess";
 import { NewsletterCTA } from "@/components/shared/NewsletterCTA";
+import { ExploreServices } from "@/components/services/Explore";
 
 export const metadata: Metadata = {
   title: "Digital Services | Web Design, Digital Marketing & Virtual Assistance",
@@ -150,8 +151,15 @@ export default function ServicesPage() {
       />
 
       <ServicesHero />
-      <EngagementModels />
-      <NewsletterCTA />
+      <div className="mt-[-3.2%]">
+        <EngagementModels />
+      </div>
+      <div className="mt-[-4%]">
+        <ExploreServices />
+      </div>
+      <div className="mt-[-2.4%]">
+        <NewsletterCTA />
+      </div>
       <DigitalCreation />
       <DigitalExecution />
       <VirtualAssistance />

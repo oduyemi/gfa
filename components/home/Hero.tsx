@@ -82,9 +82,10 @@ export const Hero = () => {
               }}
               className="mt-8 max-w-[430px] text-[15px] leading-[1.85] text-[#090A0C]/65 dark:text-white/60 sm:text-[17px]"
             >
-              You bring the ambition. We bring the people, skills and creative
-              energy to make things happen. Think of us as your extended
-              digital team.
+              We bring together the people, skills and creative energy needed 
+              to make things happen. With vetted service providers and 
+              technology-driven management, we make coordinating and navigating 
+              your projects simpler, smoother and more flexible.
             </motion.p>
 
             <motion.div

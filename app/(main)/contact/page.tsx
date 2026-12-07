@@ -103,9 +103,8 @@ export default function ContactPage() {
       <main>
         <ContactHero />
         <ContactOptions />
-        <ContactForm />
         <NewsletterCTA />
-        <ContactExpectations />
+        <ContactForm />
         <ContactCTA />
       </main>
     </>

@@ -163,7 +163,7 @@ export const HowItWorksHero = () => {
               </div>
 
               {/* Image message */}
-              <div className="absolute inset-x-0 bottom-0 p-6 pb-9 sm:p-8 sm:pb-11 lg:p-10 lg:pb-12">
+              <div className="absolute inset-x-0 md:bottom-0 sm:bottom-[-15%] p-6 pb-28 sm:p-8 sm:pb-32 lg:p-10 lg:pb-36">
                 <div className="max-w-lg">
                   <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold">
                     <span className="h-px w-7 bg-brand-gold" />

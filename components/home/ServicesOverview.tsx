@@ -386,7 +386,8 @@ export const ServicesOverview = () => {
             </h3>
 
             <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted-foreground">
-              Tell us what you’re working on. We’ll help you find the right service or combination of support.
+              If you're approved, we'll help you find 
+              the right service or combination of support.
             </p>
           </div>
 

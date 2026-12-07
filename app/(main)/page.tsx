@@ -6,36 +6,27 @@ import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { Testimonials } from "@/components/home/Testimonials";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { NewsletterCTA } from "@/components/shared/NewsletterCTA";
-
+import { publishedTestimonials } from "@/data/testimonials";
 
 export default function Home() {
-  const handleNewsletterSubscribe = async (email: string) => {
-    const response = await fetch("/api/newsletter", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email }),
-    });
-  
-    const data = await response.json();
-  
-    if (!response.ok) {
-      throw new Error(
-        data.message || "Unable to subscribe. Please try again."
-      );
-    }
-  };
   return (
-      <main>
-        <Hero />
-        <TrustStrip />
+    <main>
+      <Hero />
+      <TrustStrip />
+      <div className="mt-[-4%]">
         <ServicesOverview />
-        <FeaturedProjects projects={[]} />
-        <Testimonials testimonials={[]} />
-        <NewsletterCTA />
+      </div>
+      <FeaturedProjects projects={[]} />
+      <Testimonials testimonials={publishedTestimonials} />
+      <div className="mt-[-5%]">
         <HowItWorksPreview />
+      </div>
+      <div className="mt-[-2.4%]">
+        <NewsletterCTA />
+      </div>
+      <div className="mt-[-3%]">
         <GFAPerspective />
-      </main>
+      </div>
+    </main>
   );
 }

@@ -87,8 +87,9 @@ export const EngagementProcess = () => {
               </h3>
 
               <p className="mt-1.5 max-w-xl text-sm leading-6 text-muted-foreground">
-                Before any work begins, we agree on the scope, deliverables,
-                timelines and payment terms. Everyone knows what to expect.
+                Everyone involved understands their role, 
+                responsibilities and contribution, creating 
+                a stronger foundation for successful delivery.
               </p>
             </div>
           </div>

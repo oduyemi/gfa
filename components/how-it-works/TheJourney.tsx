@@ -41,7 +41,7 @@ const steps = [
     title: "Review & agree.",
     label: "Clarity before commitment",
     description:
-      "We'll send you a proposal or project agreement outlining the scope, deliverables, timeline, payment information and contract. Once everything is reviewed and approved, we're ready for the next step.",
+      "Once approved, we'll send you documents outlining the scope, deliverables, timeline, payment information and contract. Once everything has been reviewed and agreed, we're ready to move to the next stage",
     icon: FileCheck2,
     outcome: "The project is agreed",
   },
@@ -165,7 +165,7 @@ export const TheJourney = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.7 }}
-        className="relative mt-28 overflow-hidden rounded-[2rem] bg-[#090A0C] text-white sm:mt-36"
+        className="relative mt-24 overflow-hidden rounded-[2rem] bg-[#090A0C] text-white sm:mt-32"
         >
         <div
             aria-hidden="true"

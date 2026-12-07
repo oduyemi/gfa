@@ -71,9 +71,9 @@ export const GFAPerspective = () => {
           </h3>
 
           <p className="mt-7 max-w-md text-[14px] leading-[1.9] text-muted-foreground sm:text-[15px]">
-            Progress doesn&apos;t have to happen alone. We bring the right blend of
-            people, skills and support needed for success &#8208; as well as
-            having processes designed to make things easier to manage.
+            Progress doesn&apos;t have to happen alone. Think
+            of us as your extended digital team, giving
+            you more room to focus on what matters.
           </p>
 
           <Link

@@ -14,7 +14,7 @@ export const AudienceSection = () => {
       title={
         <>
           Wherever you are in your journey,{" "}
-          <span className="brand-gradient-text">let's find your next move.</span>
+          <span className="brand-gradient-text">let us become your next move.</span>
         </>
       }
       description="Different ambitions call for different kinds of support. We start with your context and build from there."
@@ -109,9 +109,9 @@ export const AudienceSection = () => {
                   </p>
                 </div>
 
-                <span className="flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover:border-brand-electric group-hover:bg-brand-electric group-hover:text-white">
+                {/* <span className="flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover:border-brand-electric group-hover:bg-brand-electric group-hover:text-white">
                   <ArrowUpRight size={17} />
-                </span>
+                </span> */}
               </motion.article>
             ))}
           </div>

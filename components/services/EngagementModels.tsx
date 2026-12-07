@@ -82,7 +82,6 @@ export const EngagementModels = () => {
         />
 
         <div className="brand-container">
-          {/* Section heading */}
           <motion.div
             {...reveal}
             className="mb-12 max-w-3xl sm:mb-16"

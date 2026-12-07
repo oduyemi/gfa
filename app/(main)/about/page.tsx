@@ -133,7 +133,9 @@ export default function AboutPage() {
 
       <main>
         <AboutHero />
-        <AboutIntro />
+        <div className="mt-[-4%]">
+          <AboutIntro/>
+        </div>
         <WhyGFA />
         <FAQSection />
         {/* <AboutBeliefs /> */}

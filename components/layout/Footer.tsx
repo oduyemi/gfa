@@ -1,9 +1,11 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, useEffect } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Mail, MoveUpRight } from "lucide-react";
 import { ContactDialog } from "@/dialogs/contact-dialog";
+import { useTheme } from "@teispace/next-themes";
+
 
 const navigation = {
   explore: [
@@ -32,6 +34,17 @@ export const Footer = () => {
   const [newsletterError, setNewsletterError] = useState("");
   const [newsletterSuccess, setNewsletterSuccess] = useState("Thanks for signing up. Look out for something good in your inbox.");
   const year = 2026;
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const logoSrc =
+    mounted && resolvedTheme === "dark"
+      ? "/images/logo/blacky.png"
+      : "/images/logo/logo.svg";
 
   const handleNewsletterSubmit = async (
     event: FormEvent<HTMLFormElement>
@@ -127,27 +140,32 @@ export const Footer = () => {
                 className="group inline-flex items-center gap-3"
               >
                 <Image
-                  src="/images/logo/logo.svg"
-                  alt=""
+                  src={logoSrc}
+                  alt="Go Far Agency"
                   width={5979}
                   height={3991}
-                  className="h-14 w-auto max-w-[7rem] object-contain transition-transform duration-300 group-hover:scale-105 sm:h-16"
+                  className={`w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
+                    mounted && resolvedTheme === "dark"
+                      ? "h-[7rem] max-w-[10rem] sm:h-[8rem] sm:max-w-[11rem]"
+                      : "h-14 max-w-[7rem] sm:h-16"
+                  }`}
                 />
 
                 <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight">
-                  Go Far Agency<span className="text-brand-electric dark:text-brand-gold">.</span>
+                  Go Far Agency
                 </span>
               </Link>
 
               <p className="mt-5 max-w-sm text-sm leading-7 text-obsidian-600 dark:text-white/55">
-                Your extended digital team. We bring people, expertise, and
-                opportunities together to help your ideas move forward.
+                Your digital, creative, and virtual edge.
+                Simple formula, effective business. Growth
+                for all starts with a conversation.
               </p>
 
               <div className="mt-5 flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-brand-gold" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.17em] text-obsidian-500 dark:text-white/40">
-                  Go far with your project
+                  Focus + Action = Results
                 </span>
               </div>
             </div>

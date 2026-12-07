@@ -18,19 +18,19 @@ const faqs = [
       "We welcome enquiries from founders, growing businesses, and established organisations. We take time to understand each enquiry before recommending a suitable next step.",
   },
   {
-    question: "Can support be tailored to our needs?",
+    question: "Can you manage multiple services or project requirements under one arrangement?",
     answer:
-      "Yes. We begin by understanding your goals and context, then explore an approach that makes sense for the work you want to accomplish.",
+      "Yes. Where suitable, GFA can bring together multiple services, skills and specialists under one coordinated arrangement. This means you can access different capabilities without having to independently source, organise and manage every moving part. The scope and structure will depend on your requirements, project suitability and our approval process.",
   },
   {
     question: "Do you have an approval process? What's that all about?",
     answer:
-      "Yes, we do. Our straightforward four-stage process is designed to keep you informed, involved, and moving in the right direction. We start by discovering your goals and understanding your needs, connect you with relevant people and capabilities, collaborate to develop an approved service plan and agree on next steps, then move forward with implementation. Throughout the process, we keep you in the loop. Four stages, one shared goal: turning the right ideas into meaningful action.",
+      "Yes. GFA operates on a selective, approval-led basis, meaning not every enquiry or project is automatically accepted. Before approving a job, we assess its requirements, suitability, scope and commercial viability, alongside our available capacity and ability to deliver the work to the standard expected. This allows us to focus on projects that align with our capabilities, make effective use of our network and create value for everyone involved. Once a project is approved, we move through four straightforward stages: understanding your goals, identifying the right people and capabilities, agreeing on a suitable service plan and moving forward with implementation.",
   },
   {
-    question: "How do we get started?",
+    question: "Do you work with external specialists and service providers?",
     answer:
-      "Use the contact page or client enquiry link to tell us a little about your project. We'll use that information to guide the next conversation.",
+      "Yes. GFA works with a curated network of vetted independent professionals, specialists and service providers across a range of disciplines. Our network has grown from established working relationships and proven capabilities developed through GFA's origins in areas such as contracting, creative projects and business support. We bring together the right expertise for each approved project and coordinate the process to ensure everything works towards a shared goal.",
   },
 ];
 
@@ -252,10 +252,10 @@ export const FAQSection = () => {
                             {faq.answer}
                           </p>
 
-                          <div className="mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-brand-electric">
+                          {/* <div className="mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-brand-electric">
                             <Check size={12} />
                             A little more clarity
-                          </div>
+                          </div> */}
                         </div>
                       </motion.div>
                     )}

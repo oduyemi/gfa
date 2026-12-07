@@ -94,8 +94,12 @@ export default function HowItWorksPage() {
       ))}
 
         <HowItWorksHero />
-        <TheJourney />
-        <OurProcess />
+        <div className="mt-[-5.5%]">
+          <TheJourney />
+        </div>
+        <div className="mt-[-10%]">
+          <OurProcess />
+        </div>
         <HowItWorksCTA />
     </>
   );
