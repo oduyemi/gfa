@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, connection } from "next/server";
 import { dbConnect } from "@/utils/db";
 import MailingList from "@/models/mailinglist.model";
 import { getCurrentUser } from "@/utils/auth";
 
-const TIME_ZONE = "Africa/Lagos";
 
+const TIME_ZONE = "Africa/Lagos";
 type Period = "week" | "month";
 
 interface DailySubscription {
@@ -12,9 +12,8 @@ interface DailySubscription {
   count: number;
 }
 
-async function requireAdmin() {
-  const user = await getCurrentUser();
-
+async function requireAdmin(request: Request) {
+  const user = await getCurrentUser(request);
   if (!user || user.role !== "admin") {
     return null;
   }
@@ -22,7 +21,6 @@ async function requireAdmin() {
   return user;
 }
 
-// Get a date key in the reporting timezone.
 function getDateKey(date: Date): string {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: TIME_ZONE,
@@ -38,7 +36,6 @@ function getDateKey(date: Date): string {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-// Add or subtract calendar days without depending on the server timezone.
 function addDays(dateKey: string, days: number): string {
   const [year, month, day] = dateKey.split("-").map(Number);
 
@@ -47,7 +44,6 @@ function addDays(dateKey: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-// Convert a local calendar date's midnight to its UTC instant.
 function getZonedMidnight(dateKey: string): Date {
   const [year, month, day] = dateKey.split("-").map(Number);
 
@@ -84,13 +80,9 @@ function getZonedMidnight(dateKey: string): Date {
   return new Date(utcGuess.getTime() - offset);
 }
 
-// Format chart labels.
 function getDateLabel(dateKey: string, period: Period): string {
   const [year, month, day] = dateKey.split("-").map(Number);
-
-  // Use UTC here because dateKey is already a calendar date.
   const date = new Date(Date.UTC(year, month - 1, day));
-
   if (period === "week") {
     return new Intl.DateTimeFormat("en", {
       weekday: "short",
@@ -106,10 +98,10 @@ function getDateLabel(dateKey: string, period: Period): string {
 }
 
 export async function GET(request: NextRequest) {
-  try {
-    // 1. Admin authorization
-    const admin = await requireAdmin();
+  await connection();
 
+  try {
+    const admin = await requireAdmin(request);
     if (!admin) {
       return NextResponse.json(
         {
@@ -120,10 +112,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // 2. Validate reporting period
-    const requestedPeriod =
-      request.nextUrl.searchParams.get("period") || "week";
-
+    const requestedPeriod = request.nextUrl.searchParams.get("period") || "week";
     if (
       requestedPeriod !== "week" &&
       requestedPeriod !== "month"
@@ -139,24 +128,16 @@ export async function GET(request: NextRequest) {
 
     const period: Period = requestedPeriod;
     const numberOfDays = period === "week" ? 7 : 30;
-
-    // 3. Establish Lagos calendar-day boundaries
     const todayKey = getDateKey(new Date());
-
     const startDateKey = addDays(
       todayKey,
       -(numberOfDays - 1)
     );
 
     const endDateKey = addDays(todayKey, 1);
-
     const startDate = getZonedMidnight(startDateKey);
     const endDate = getZonedMidnight(endDateKey);
-
-    // 4. Connect to database
     await dbConnect();
-
-    // 5. Aggregate new subscriptions by local calendar day
     const results: DailySubscription[] =
       await MailingList.aggregate([
         {
@@ -188,12 +169,10 @@ export async function GET(request: NextRequest) {
         },
       ]);
 
-    // 6. Map database results by date
     const countByDate = new Map<string, number>(
       results.map((item) => [item._id, item.count])
     );
 
-    // 7. Fill dates without subscriptions with zero
     const traffic = Array.from(
       { length: numberOfDays },
       (_, index) => {
@@ -207,7 +186,6 @@ export async function GET(request: NextRequest) {
       }
     );
 
-    // 8. Calculate total new subscriptions in this period
     const total = traffic.reduce(
       (sum, item) => sum + item.count,
       0

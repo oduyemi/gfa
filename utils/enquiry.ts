@@ -3,8 +3,9 @@ import { Types } from "mongoose";
 import { getCurrentUser } from "@/utils/auth";
 
 
-export async function authorizeEnquiryAdmin() {
-  const user = await getCurrentUser();
+
+export async function authorizeEnquiryAdmin(request: Request) {
+  const user = await getCurrentUser(request);
   if (!user) {
     return {
       user: null,
@@ -27,6 +28,7 @@ export async function authorizeEnquiryAdmin() {
 
   return { user, response: null };
 }
+
 
 export async function parseEnquiryBody(request: NextRequest) {
   try {

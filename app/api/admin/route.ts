@@ -1,14 +1,17 @@
-import { NextResponse } from "next/server";
+
+import { NextResponse, connection } from "next/server";
 import User from "@/models/user.model";
 import { dbConnect } from "@/utils/db";
 import { getCurrentUser, requireRole } from "@/utils/auth";
 
-
-
 export async function GET(request: Request) {
+  await connection();
+
   try {
     await dbConnect();
+
     const currentUser = await getCurrentUser(request);
+
     if (!currentUser) {
       return NextResponse.json(
         { error: "Unauthorized" },
@@ -17,15 +20,22 @@ export async function GET(request: Request) {
     }
 
     const roleError = requireRole(currentUser, ["admin"]);
+
     if (roleError) return roleError;
+
     const { searchParams } = new URL(request.url);
+
     const requestedPage = Number(searchParams.get("page")) || 1;
     const requestedLimit = Number(searchParams.get("limit")) || 20;
+
     const page = Math.max(1, Math.floor(requestedPage));
     const limit = Math.min(100, Math.max(1, Math.floor(requestedLimit)));
+
     const search = searchParams.get("search")?.trim() || "";
     const role = searchParams.get("role") || "all";
+
     const filter: Record<string, unknown> = {};
+
     if (search) {
       const escapedSearch = search.replace(
         /[.*+?^${}()|[\]\\]/g,

@@ -111,6 +111,7 @@ export const verifyToken = (token: string): TokenPayload | null => {
 
 
 
+
 const getToken = async (request?: Request): Promise<string | null> => {
   let authorization: string | null = null;
   let cookieToken: string | null = null;
@@ -137,10 +138,12 @@ const getToken = async (request?: Request): Promise<string | null> => {
       }
     }
   } else {
-    const headerList = await headers();
-    authorization = headerList.get("authorization");
+    const [headerList, cookieStore] = await Promise.all([
+      headers(),
+      cookies(),
+    ]);
 
-    const cookieStore = await cookies();
+    authorization = headerList.get("authorization");
     cookieToken = cookieStore.get(AUTH_COOKIE)?.value ?? null;
   }
 
@@ -152,6 +155,7 @@ const getToken = async (request?: Request): Promise<string | null> => {
 
   return cookieToken;
 };
+
 
 
 export const getCurrentUser = async (

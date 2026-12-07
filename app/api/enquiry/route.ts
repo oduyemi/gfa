@@ -63,7 +63,7 @@ function isEnumValue<T extends Record<string, string>>(
 
 export async function GET(request: NextRequest) {
   try {
-    const { response } = await authorizeEnquiryAdmin();
+    const { response } = await authorizeEnquiryAdmin(request);
     if (response) return response;
     await dbConnect();
     const { searchParams } = new URL(request.url);

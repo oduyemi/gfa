@@ -1,16 +1,17 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, connection } from "next/server";
 import { dbConnect } from "@/utils/db";
 import Enquiry, { EnquiryService } from "@/models/enquiry.model";
 import { authorizeEnquiryAdmin } from "@/utils/enquiry";
 
 
 type Period = "week" | "month" | "all";
-
 const TIME_ZONE = "Europe/London";
+
 
 interface SourceCount {
   _id: EnquiryService;
   count: number;
+
 }
 
 function getDateKey(date: Date): string {
@@ -28,12 +29,8 @@ function getDateKey(date: Date): string {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-/**
- * Adds calendar days without relying on the server's local timezone.
- */
 function addDays(dateKey: string, days: number): string {
   const [year, month, day] = dateKey.split("-").map(Number);
-
   const date = new Date(
     Date.UTC(year, month - 1, day + days),
   );
@@ -45,22 +42,10 @@ function addDays(dateKey: string, days: number): string {
   ].join("-");
 }
 
-/**
- * Converts UK local midnight to its equivalent UTC instant.
- *
- * Automatically accounts for:
- * - GMT (UTC+0)
- * - BST (UTC+1)
- *
- * Uses Intl timezone data rather than a hardcoded UTC offset.
- */
 function getUKMidnight(dateKey: string): Date {
   const [year, month, day] = dateKey.split("-").map(Number);
-
   const target = Date.UTC(year, month - 1, day, 0, 0, 0);
-
   let guess = target;
-
   for (let i = 0; i < 3; i++) {
     const parts = new Intl.DateTimeFormat("en-GB", {
       timeZone: TIME_ZONE,
@@ -93,17 +78,13 @@ function getUKMidnight(dateKey: string): Date {
 }
 
 export async function GET(request: NextRequest) {
+  await connection();
+
   try {
-    // Admin authorization
-    const { response } = await authorizeEnquiryAdmin();
-
+    const { response } = await authorizeEnquiryAdmin(request);
     if (response) return response;
-
-    // Validate reporting period
     const { searchParams } = new URL(request.url);
-
     const requestedPeriod = searchParams.get("period") || "week";
-
     if (!["week", "month", "all"].includes(requestedPeriod)) {
       return NextResponse.json(
         {
@@ -115,13 +96,9 @@ export async function GET(request: NextRequest) {
     }
 
     const period = requestedPeriod as Period;
-
     await dbConnect();
-
-    // Calculate date boundaries using UK calendar dates
     const now = new Date();
     const today = getDateKey(now);
-
     const startDateKey =
       period === "week"
         ? addDays(today, -6)
@@ -129,7 +106,6 @@ export async function GET(request: NextRequest) {
           ? addDays(today, -29)
           : null;
 
-    // Exclusive upper boundary: midnight at the start of tomorrow
     const endDate =
       period === "all"
         ? null
@@ -139,9 +115,7 @@ export async function GET(request: NextRequest) {
       ? getUKMidnight(startDateKey)
       : null;
 
-    // Build aggregation filter
     const match: Record<string, unknown> = {};
-
     if (startDate && endDate) {
       match.createdAt = {
         $gte: startDate,
@@ -149,12 +123,8 @@ export async function GET(request: NextRequest) {
       };
     }
 
-    // Aggregate enquiries by service.
-    // Both pending and treated enquiries are included.
     const results: SourceCount[] = await Enquiry.aggregate([
-      ...(Object.keys(match).length
-        ? [{ $match: match }]
-        : []),
+      ...(Object.keys(match).length ? [{ $match: match }] : []),
       {
         $group: {
           _id: "$service",
@@ -163,7 +133,6 @@ export async function GET(request: NextRequest) {
       },
     ]);
 
-    // Map aggregated counts
     const counts = new Map(
       results.map((item) => [item._id, item.count]),
     );
@@ -173,7 +142,6 @@ export async function GET(request: NextRequest) {
       0,
     );
 
-    // Include every service, even when its count is zero
     const sources = Object.values(EnquiryService).map(
       (service) => {
         const count = counts.get(service) ?? 0;
@@ -189,7 +157,6 @@ export async function GET(request: NextRequest) {
       },
     );
 
-    // Highest enquiry volume first
     sources.sort((a, b) => b.count - a.count);
 
     return NextResponse.json(

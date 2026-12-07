@@ -4,15 +4,13 @@ import { dbConnect } from "@/utils/db";
 import Enquiry, { EnquiryStatus } from "@/models/enquiry.model";
 import { authorizeEnquiryAdmin, isValidEnquiryId, parseEnquiryBody } from "@/utils/enquiry";
 
-
 type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
-
-export async function GET(_request: NextRequest, { params }: RouteContext) {
+export async function GET(request: NextRequest, { params }: RouteContext) {
   try {
-    const { response } = await authorizeEnquiryAdmin();
+    const { response } = await authorizeEnquiryAdmin(request);
     if (response) return response;
     const { id } = await params;
     if (!isValidEnquiryId(id)) {
@@ -50,7 +48,7 @@ export async function GET(_request: NextRequest, { params }: RouteContext) {
 
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
   try {
-    const { user, response } = await authorizeEnquiryAdmin();
+    const { user, response } = await authorizeEnquiryAdmin(request);
     if (response) return response;
     if (!user) {
       return NextResponse.json(
@@ -100,7 +98,6 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     }
 
     enquiry.status = body.status as EnquiryStatus;
-
     if (enquiry.status === EnquiryStatus.TREATED) {
       enquiry.treatedAt = new Date();
       enquiry.treatedBy = new Types.ObjectId(user._id);
@@ -110,7 +107,6 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     }
 
     await enquiry.save();
-
     return NextResponse.json({
       success: true,
       message:
@@ -129,9 +125,9 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
   }
 }
 
-export async function DELETE(_request: NextRequest, { params }: RouteContext) {
+export async function DELETE(request: NextRequest, { params }: RouteContext) {
   try {
-    const { response } = await authorizeEnquiryAdmin();
+    const { response } = await authorizeEnquiryAdmin(request);
     if (response) return response;
     const { id } = await params;
     if (!isValidEnquiryId(id)) {
@@ -140,6 +136,7 @@ export async function DELETE(_request: NextRequest, { params }: RouteContext) {
         { status: 400 }
       );
     }
+
     await dbConnect();
     const enquiry = await Enquiry.findByIdAndDelete(id);
     if (!enquiry) {
@@ -148,6 +145,7 @@ export async function DELETE(_request: NextRequest, { params }: RouteContext) {
         { status: 404 }
       );
     }
+
     return NextResponse.json({
       success: true,
       message: "Enquiry deleted successfully.",
