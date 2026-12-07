@@ -1,22 +1,11 @@
-
 "use client";
-
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Quote,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Sparkles, Star } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
-
 import "swiper/css";
-
 import type { Testimonial } from "@/data/testimonials";
 
 type TestimonialsProps = {
