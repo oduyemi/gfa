@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Sparkles, Star } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Keyboard } from "swiper/modules";
+import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
 import type { Testimonial } from "@/data/testimonials";
@@ -279,13 +279,22 @@ export const Testimonials = ({
 
             {isMounted ? (
               <Swiper
-                modules={[A11y, Keyboard]}
+                modules={[A11y, Autoplay, Keyboard]}
                 onSwiper={setSwiper}
                 onSlideChange={handleSlideChange}
                 slidesPerView={1}
                 spaceBetween={20}
                 speed={reduceMotion ? 0 : 650}
                 loop={testimonials.length > 1}
+                autoplay={
+                  testimonials.length > 1
+                    ? {
+                        delay: 5000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                      }
+                    : false
+                }
                 keyboard={{ enabled: true }}
                 grabCursor
                 observer
