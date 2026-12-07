@@ -34,7 +34,6 @@ function TestimonialCard({
 }: TestimonialCardProps) {
   return (
     <article className="grid h-[620px] overflow-hidden rounded-[1.5rem] bg-[#F8F7F2] dark:bg-[#111318] sm:h-[560px] lg:h-[480px] lg:grid-cols-[1fr_0.34fr]">
-      {/* Main quote */}
       <div className="relative flex min-h-0 min-w-0 flex-col justify-between overflow-hidden p-6 sm:p-9 lg:p-11">
         <Quote
           aria-hidden="true"
@@ -68,7 +67,6 @@ function TestimonialCard({
           </div>
         </div>
 
-        {/* Quote footer */}
         <div className="relative mt-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#090A0C]/10 pt-4 dark:border-white/10 sm:mt-5 sm:pt-5">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-brand-electric" />
@@ -85,7 +83,6 @@ function TestimonialCard({
         </div>
       </div>
 
-      {/* Client identity panel */}
       <div className="relative flex min-h-0 flex-col justify-between overflow-hidden bg-[#090A0C] p-6 text-white sm:p-8 lg:p-9">
         <div
           aria-hidden="true"
@@ -177,7 +174,6 @@ export const Testimonials = ({
       id="testimonials"
       className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
     >
-      {/* Ambient background details */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-48 top-32 h-[28rem] w-[28rem] rounded-full bg-brand-electric/[0.06] blur-[110px]"
@@ -189,7 +185,6 @@ export const Testimonials = ({
       />
 
       <div className="brand-container relative">
-        {/* Section heading */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -260,16 +255,13 @@ export const Testimonials = ({
           </div>
         </motion.div>
 
-        {/* Carousel */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          {/* Blue outer frame */}
           <div className="relative rounded-[2rem] bg-brand-electric p-2 shadow-[0_25px_80px_rgba(18,101,244,0.16)] sm:p-3">
-            {/* Decorative corner detail */}
             <div
               aria-hidden="true"
               className="absolute -right-2 -top-3 z-10 flex h-[4.5rem] w-[4.5rem] rotate-12 items-center justify-center rounded-2xl border-[5px] border-background bg-brand-gold text-[#090A0C] shadow-lg sm:-right-4 sm:-top-5 sm:h-20 sm:w-20"
@@ -325,7 +317,6 @@ export const Testimonials = ({
             )}
           </div>
 
-          {/* Navigation and pagination */}
           <div className="mt-7 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-4">
               <div className="flex items-baseline gap-1.5">
@@ -386,7 +377,6 @@ export const Testimonials = ({
           </div>
         </motion.div>
 
-        {/* Closing strip */}
         <div className="mt-14 flex flex-col gap-5 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <p className="text-sm leading-6 text-muted-foreground">
