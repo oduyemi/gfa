@@ -5,8 +5,8 @@ export interface IContact extends Document {
   _id: Types.ObjectId;
   fullname: string;
   email: string;
-  phone: string;
-  subject: string;
+  phone?: string;
+  isClient: boolean;
   message: string;
   status: "pending" | "treated";
   treatedAt?: Date;
@@ -43,11 +43,10 @@ const contactSchema = new Schema<IContact>(
         message: "Invalid phone number format",
       },
     },
-    subject: {
-      type: String,
+    isClient: {
+      type: Boolean,
       required: true,
-      trim: true,
-      maxlength: 200,
+      default: false,
     },
     message: {
       type: String,

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from "lucide-react";
+import { StarOutlined } from "@ant-design/icons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -195,11 +196,11 @@ export const Testimonials = ({
           <div>
             <div className="mb-6 flex items-center gap-3">
               <span className="flex h-8 w-8 rotate-[-8deg] items-center justify-center rounded-lg bg-brand-gold text-[#090A0C]">
-                <Sparkles size={15} />
+                <StarOutlined size={15} />
               </span>
 
               <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-electric">
-                The good word
+                Testimonials
               </span>
 
               <span className="h-px w-10 bg-border" />
@@ -217,7 +218,7 @@ export const Testimonials = ({
                   aria-hidden="true"
                   viewBox="0 0 360 15"
                   fill="none"
-                  className="absolute -bottom-3 left-0 w-[85%] text-brand-gold"
+                  className="absolute -bottom-5 left-0 w-[85%] text-brand-gold"
                 >
                   <path
                     d="M3 10C82 2 230 -1 356 7"
@@ -269,10 +270,10 @@ export const Testimonials = ({
               <div className="text-center">
                 <Star className="mx-auto mb-0.5 h-4 w-4 fill-current" />
                 <span className="block text-[8px] font-black uppercase tracking-wider">
-                  Good
+                  Client
                 </span>
                 <span className="block text-[8px] font-black uppercase tracking-wider">
-                  Words
+                  Feedback
                 </span>
               </div>
             </div>

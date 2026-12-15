@@ -20,6 +20,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Mail,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 
@@ -55,6 +56,12 @@ const navigationGroups: NavigationGroup[] = [
         label: "Enquiries",
         href: "/admin/enquiries",
         icon: Table,
+        description: "Website submissions",
+      },
+      {
+        label: "General Contact",
+        href: "/admin/general-contact",
+        icon: UserRound,
         description: "Website submissions",
       },
       {

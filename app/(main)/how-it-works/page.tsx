@@ -4,6 +4,7 @@ import { HowItWorksHero } from "@/components/how-it-works/Hero";
 import { OurProcess } from "@/components/how-it-works/OurProcess";
 import { TheJourney } from "@/components/how-it-works/TheJourney";
 import { HowItWorksCTA } from "@/components/how-it-works/CTA";
+import { ContactOptions } from "@/components/how-it-works/Options";
 
 const pageUrl = absoluteUrl("/how-it-works");
 
@@ -100,6 +101,7 @@ export default function HowItWorksPage() {
         <div className="mt-[-10%]">
           <OurProcess />
         </div>
+        <ContactOptions />
         <HowItWorksCTA />
     </>
   );

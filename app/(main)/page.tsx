@@ -17,13 +17,15 @@ export default function Home() {
         <ServicesOverview />
       </div>
       <FeaturedProjects projects={[]} />
-      <Testimonials testimonials={publishedTestimonials} />
+      <div className="mt-[-6.4%]">
+        <Testimonials testimonials={publishedTestimonials} />
+      </div>
       <div className="mt-[-5%]">
         <HowItWorksPreview />
       </div>
-      <div className="mt-[-2.4%]">
+      {/* <div className="mt-[-2.4%]">
         <NewsletterCTA />
-      </div>
+      </div> */}
       <div className="mt-[-3%]">
         <GFAPerspective />
       </div>

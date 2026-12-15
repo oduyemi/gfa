@@ -1,11 +1,13 @@
+
 import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/seo";
+
 import { ContactHero } from "@/components/contact/Hero";
-import { ContactOptions } from "@/components/contact/Options";
 import { ContactForm } from "@/components/contact/Form";
-import { ContactExpectations } from "@/components/contact/Expectations";
 import { ContactCTA } from "@/components/contact/CTA";
 import { NewsletterCTA } from "@/components/shared/NewsletterCTA";
+import { ContactDetails } from "@/components/contact/ContactDetails";
+import { GeneralContactForm } from "@/components/contact/GeneralContact";
 
 const pageTitle = "Contact Go Far Agency | Let's Talk About Your Project";
 
@@ -102,9 +104,47 @@ export default function ContactPage() {
 
       <main>
         <ContactHero />
-        <ContactOptions />
-        <NewsletterCTA />
         <ContactForm />
+        <NewsletterCTA />
+        <section
+          aria-label="Contact information and general enquiries"
+          className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-40 top-1/4 size-96 rounded-full bg-brand-electric/[0.04] blur-[110px]"
+          />
+
+          <div className="brand-container relative">
+            <div className="mb-10 flex flex-col justify-between gap-5 lg:mb-12 lg:flex-row lg:items-end">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-electric">
+                  Let's make contact
+                </span>
+
+                <h2 className="mt-3 max-w-2xl font-brand-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-foreground sm:text-4xl">
+                  The next step starts with a{" "}
+                  <span className="text-brand-electric">conversation.</span>
+                </h2>
+              </div>
+
+              <p className="max-w-sm text-sm leading-7 text-muted-foreground">
+                Reach us directly or tell us what you're looking for. We'll
+                help you find the right way forward.
+              </p>
+            </div>
+
+            <div className="grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
+              <ContactDetails
+                email="hq.gfagency@gmail.com"
+                phone="+44XXXXXXXXXX"
+              />
+
+              <GeneralContactForm />
+            </div>
+          </div>
+        </section>
+
         <ContactCTA />
       </main>
     </>

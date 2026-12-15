@@ -4,15 +4,12 @@ import Contact from "@/models/contact.model";
 import { authorizeAdmin, escapeRegex, normalizeContactEmail, parseRequestBody, validateContactPhone } from "@/utils/contact";
 import { checkRateLimit, getClientIp } from "@/utils/rate-limit";
 
-
 function isValidationError(error: unknown) {
-
   return (
     error instanceof Error &&
     ["ValidationError", "CastError"].includes(error.name)
   );
 }
-
 
 export async function GET(request: NextRequest) {
   try {
@@ -27,10 +24,17 @@ export async function GET(request: NextRequest) {
     );
     const search = searchParams.get("search")?.trim() || "";
     const status = searchParams.get("status");
+    const clientFilter = searchParams.get("isClient");
     const sort = searchParams.get("sort") === "oldest" ? 1 : -1;
     const filter: Record<string, unknown> = {};
     if (status && ["pending", "treated"].includes(status)) {
       filter.status = status;
+    }
+
+    if (clientFilter === "true") {
+      filter.isClient = true;
+    } else if (clientFilter === "false") {
+      filter.isClient = false;
     }
 
     if (search) {
@@ -39,7 +43,6 @@ export async function GET(request: NextRequest) {
         { fullname: regex },
         { email: regex },
         { phone: regex },
-        { subject: regex },
         { message: regex },
       ];
     }
@@ -72,12 +75,14 @@ export async function GET(request: NextRequest) {
     console.error("GET contacts error:", error);
 
     return NextResponse.json(
-      { success: false, message: "Unable to retrieve contacts." },
+      {
+        success: false,
+        message: "Unable to retrieve contacts.",
+      },
       { status: 500 }
     );
   }
 }
-
 
 export async function POST(request: NextRequest) {
   try {
@@ -104,7 +109,10 @@ export async function POST(request: NextRequest) {
     const body = await parseRequestBody(request);
     if (!body) {
       return NextResponse.json(
-        { success: false, message: "Invalid request body." },
+        {
+          success: false,
+          message: "Invalid request body.",
+        },
         { status: 400 }
       );
     }
@@ -112,9 +120,22 @@ export async function POST(request: NextRequest) {
     const fullname = typeof body.fullname === "string" ? body.fullname.trim() : "";
     const email = normalizeContactEmail(body.email);
     const phone = validateContactPhone(body.phone);
-    const subject = typeof body.subject === "string" ? body.subject.trim() : "";
     const message = typeof body.message === "string" ? body.message.trim() : "";
-    if (!fullname || !email || !phone || !subject || !message) {
+    if (
+      body.isClient !== undefined &&
+      typeof body.isClient !== "boolean"
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Invalid client status.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const isClient = body.isClient ?? false;
+    if (!fullname || !email || !phone || !message) {
       return NextResponse.json(
         {
           success: false,
@@ -126,7 +147,6 @@ export async function POST(request: NextRequest) {
 
     if (
       fullname.length > 120 ||
-      subject.length > 200 ||
       message.length > 10_000
     ) {
       return NextResponse.json(
@@ -143,7 +163,7 @@ export async function POST(request: NextRequest) {
       fullname,
       email,
       phone,
-      subject,
+      isClient,
       message,
       status: "pending",
     });
@@ -172,6 +192,7 @@ export async function POST(request: NextRequest) {
     }
 
     console.error("POST contact error:", error);
+
     return NextResponse.json(
       {
         success: false,
