@@ -145,7 +145,7 @@ export const ServicesHero = () => {
             variants={imageReveal}
             className="relative mx-auto w-full max-w-[620px] lg:ml-auto"
           >
-            <div className="relative">
+            <div className="relative mt-[-8%]">
               <div className="relative aspect-[4/4.15] overflow-hidden rounded-[1.75rem] bg-surface-subtle sm:aspect-[5/4.6] lg:aspect-[4/4.65]">
                 <Image
                   src="/images/services/hero.jpg"

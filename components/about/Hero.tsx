@@ -56,7 +56,7 @@ export const AboutHero = () => {
               animate="animate"
               variants={fadeUp}
             >
-              <div className="mb-8 flex items-center gap-3">
+              <div className="mb-3 flex items-center gap-3">
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                   Go Far Agency / About Us
                 </span>
@@ -76,7 +76,7 @@ export const AboutHero = () => {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
                 Good ideas deserve the right people, the right
                 support and room to grow. We bring creative
                 expertise, digital strategy and practical support
@@ -84,7 +84,7 @@ export const AboutHero = () => {
                 progress.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="#our-story"
                   className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-brand-electric px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(18,101,244,0.16)] transition-all duration-300 hover:-translate-y-1 hover:bg-electric-700 hover:shadow-[0_12px_28px_rgba(18,101,244,0.23)]"
@@ -109,7 +109,7 @@ export const AboutHero = () => {
                 </button>
               </div>
 
-              <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3">
+              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3">
                 {assurances.map((item) => (
                   <div
                     key={item}
@@ -145,7 +145,7 @@ export const AboutHero = () => {
               }}
               className="relative pb-5 sm:pb-7 lg:pb-6"
             >
-              <div className="group relative min-h-[440px] overflow-hidden rounded-[2rem] bg-obsidian-900 shadow-premium-md sm:min-h-[540px] lg:min-h-[610px]">
+              <div className="mt-[-8%] group relative min-h-[440px] overflow-hidden rounded-[2rem] bg-obsidian-900 shadow-premium-md sm:min-h-[540px] lg:min-h-[610px]">
                 <Image
                   src="/images/abouthero.jpg"
                   alt="Creative collaboration and the people behind ideas and projects at Go Far Agency"

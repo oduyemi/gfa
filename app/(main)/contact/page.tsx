@@ -103,7 +103,9 @@ export default function ContactPage() {
       />
 
       <main>
-        <ContactHero />
+        <div className="mt-[-8%]">
+          <ContactHero />
+        </div>
         <ContactForm />
         <NewsletterCTA />
         <section

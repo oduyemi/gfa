@@ -93,8 +93,9 @@ export default function HowItWorksPage() {
           }}
         />
       ))}
-
-        <HowItWorksHero />
+        <div className="mt-[-8%]">
+          <HowItWorksHero />
+        </div>
         <div className="mt-[-5.5%]">
           <TheJourney />
         </div>

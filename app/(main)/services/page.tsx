@@ -150,7 +150,9 @@ export default function ServicesPage() {
         }}
       />
 
-      <ServicesHero />
+      <div className="mt-[-5%]">
+        <ServicesHero />
+      </div>
       <div className="mt-[-3.2%]">
         <EngagementModels />
       </div>

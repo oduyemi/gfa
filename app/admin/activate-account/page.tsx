@@ -18,7 +18,7 @@ export default function ActivateAccountPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-background">
+        <main className="mt-[-3%] flex min-h-screen items-center justify-center bg-background">
           <p className="text-sm text-muted-foreground">
             Preparing account activation...
           </p>

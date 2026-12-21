@@ -132,7 +132,9 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema} />
 
       <main>
+      <div className="mt-[-8%]">
         <AboutHero />
+      </div>
         <div className="mt-[-4%]">
           <AboutIntro/>
         </div>

@@ -74,7 +74,7 @@ export default function Login() {
   };
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-[#F5F4EF] text-[#17191F] transition-colors duration-300 dark:bg-background dark:text-foreground">
+    <main className="mt-[-10%] relative isolate min-h-screen overflow-hidden bg-[#F5F4EF] text-[#17191F] transition-colors duration-300 dark:bg-background dark:text-foreground">
       {/* Background atmosphere */}
       <div
         aria-hidden="true"
