@@ -22,7 +22,7 @@ const poppins = Poppins({
 
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://gfa-murex.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://gofar.agency";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

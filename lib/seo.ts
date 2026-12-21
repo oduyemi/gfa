@@ -4,7 +4,7 @@ export const siteConfig = {
     shortName: "GFA",
     description:
       "Go Far Agency helps individuals and businesses bring ideas to life through digital creation, digital execution, and managed virtual assistance.",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://gfagency.uk",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://gofar.agency",
     ogImage: "/images/og/gfa-og.jpg",
   };
   
