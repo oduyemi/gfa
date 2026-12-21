@@ -6,7 +6,7 @@ export const sendEmail = async (
   html: string
 ) => {
   await transporter.sendMail({
-    from: `"Go Far Agency" <hello@oduyemi.dev>`,
+    from: `"Support Team | Go Far Agency" <support@gofar.agency>`,
     to,
     subject,
     html,
