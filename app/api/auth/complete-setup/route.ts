@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
       email: invitation.email,
       phone: invitation.phone,
       password: hashedPassword,
-      role: "admin",
+      role: invitation.role,
       firstLogin: false,
       lastLogin: new Date(),
     });
@@ -101,8 +101,10 @@ export async function POST(req: NextRequest) {
       await sendOnboardingMail({
         recipient: newUser.email,
         fname: newUser.fname,
-        loginUrl: `${process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "")}/admin/login`,
-        role: "admin",
+        loginUrl: `${process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, "")}${
+          invitation.role === "admin" ? "/admin/login" : "/login"
+        }`,
+        role: invitation.role,
       });
     } catch (emailError) {
       console.error(

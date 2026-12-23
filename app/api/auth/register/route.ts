@@ -112,9 +112,21 @@ export async function POST(req: NextRequest) {
       createdBy: currentUser._id,
     });
 
-    const setupUrl = `${
-      process.env.NEXT_PUBLIC_APP_URL
-    }/account/setup?token=${encodeURIComponent(setupToken)}`;
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, "");
+    if (!appUrl) {
+      await AdminInvitation.findByIdAndDelete(invitation._id);
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Application URL is not configured.",
+        },
+        { status: 500 }
+      );
+    }
+    
+    const setupUrl = `${appUrl}/admin/activate-account?token=${encodeURIComponent(
+      setupToken
+    )}`;
 
     try {
       await sendAccountInvitationMail({
