@@ -155,7 +155,7 @@ export const Hero = () => {
             <div className="relative">
               <div className="relative aspect-[1.02/1] overflow-hidden rounded-[1.6rem] bg-[#D9DCE3] shadow-[0_24px_65px_rgba(9,10,12,0.13)] sm:rounded-[2rem]">
                 <Image
-                  src="/images/hero.jpg"
+                  src="/images/hero.jpeg"
                   alt="Creative professionals collaborating on ambitious projects"
                   fill
                   priority
