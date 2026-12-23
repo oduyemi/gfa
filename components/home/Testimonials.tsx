@@ -285,14 +285,15 @@ export const Testimonials = ({
                 onSlideChange={handleSlideChange}
                 slidesPerView={1}
                 spaceBetween={20}
-                speed={reduceMotion ? 0 : 650}
+                speed={reduceMotion ? 0 : 900}
                 loop={testimonials.length > 1}
                 autoplay={
-                  testimonials.length > 1
+                  testimonials.length > 1 && !reduceMotion
                     ? {
-                        delay: 5000,
+                        delay: 9000,
                         disableOnInteraction: false,
                         pauseOnMouseEnter: true,
+                        waitForTransition: true,
                       }
                     : false
                 }
